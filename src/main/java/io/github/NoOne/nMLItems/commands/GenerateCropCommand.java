@@ -1,5 +1,6 @@
 package io.github.NoOne.nMLItems.commands;
 
+import io.github.NoOne.nMLCommands.CompletionFormatter;
 import io.github.NoOne.nMLItems.itemDictionary.Crops;
 import io.github.NoOne.nMLItems.itemDictionary.Seeds;
 import org.bukkit.command.Command;
@@ -12,9 +13,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-public class GenerateCropCommand implements CommandExecutor, TabCompleter {
+public class GenerateCropCommand implements CommandExecutor, TabCompleter, CompletionFormatter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
@@ -49,8 +49,6 @@ public class GenerateCropCommand implements CommandExecutor, TabCompleter {
             }
         }};
 
-        return completions.stream()
-                .filter(s -> s.startsWith(args[args.length - 1].toLowerCase()))
-                .collect(Collectors.toList());
+        return formatCompletions(completions, args);
     }
 }

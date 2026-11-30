@@ -1,5 +1,6 @@
 package io.github.NoOne.nMLItems.commands;
 
+import io.github.NoOne.nMLCommands.CompletionFormatter;
 import io.github.NoOne.nMLItems.itemDictionary.Crops;
 import io.github.NoOne.nMLItems.itemDictionary.Food;
 import io.github.NoOne.nMLItems.itemDictionary.Ingredients;
@@ -14,9 +15,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-public class GenerateFoodCommand implements CommandExecutor, TabCompleter {
+public class GenerateFoodCommand implements CommandExecutor, TabCompleter, CompletionFormatter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
@@ -25,27 +25,30 @@ public class GenerateFoodCommand implements CommandExecutor, TabCompleter {
             int level = Integer.parseInt(args[1]);
             double stars = Double.parseDouble(args[2]);
             int amount = Integer.parseInt(args[3]);
-            ItemStack pieCrust = Ingredients.pieCrust(
-                    List.of(
-                            Crops.wheatBundle(level, stars, 1),
-                            Crops.wheatBundle(level, stars, 1),
-                            Crops.wheatBundle(level, stars, 1),
-                            Ingredients.bottleOfWater(level, stars, 1)
-                    ),
-                    level, stars, amount
-            );
-            ItemStack bakedPieCrust = Ingredients.bakedPieCrust(pieCrust);
-            ItemStack filledPieCrust = Ingredients.filledPieCrust(
-                    List.of(
-                            Crops.rhubarb(level, stars, 1, false),
-                            Crops.rhubarb(level, stars, 1, false),
-                            Ingredients.sugar(Crops.sugarCane(level, stars, 1, false), 1)
-                    ),
-                    bakedPieCrust
-            );
-            ItemStack rhubarbPie = Food.rhubarbPie(filledPieCrust, level, stars, amount);
+
             switch (name) {
-                case "rhubarb_pie" -> player.getInventory().addItem(rhubarbPie);
+                case "rhubarb_pie" -> {
+                    ItemStack pieCrust = Ingredients.pieCrust(
+                            List.of(
+                                    Crops.wheatBundle(level, stars, 1),
+                                    Crops.wheatBundle(level, stars, 1),
+                                    Crops.wheatBundle(level, stars, 1),
+                                    Ingredients.bottleOfWater(level, stars, 1)
+                            ), amount
+                    );
+                    ItemStack bakedPieCrust = Ingredients.bakedPieCrust(pieCrust);
+                    ItemStack filledPieCrust = Ingredients.filledPieCrust(
+                            List.of(
+                                    Crops.rhubarb(level, stars, 1, false),
+                                    Crops.rhubarb(level, stars, 1, false),
+                                    Ingredients.sugar(Crops.sugarCane(level, stars, 1, false), 1)
+                            ),
+                            bakedPieCrust
+                    );
+                    ItemStack rhubarbPie = Food.rhubarbPie(filledPieCrust, level, stars, amount);
+                    
+                    player.getInventory().addItem(rhubarbPie);
+                }
             }
         }
 
@@ -63,8 +66,6 @@ public class GenerateFoodCommand implements CommandExecutor, TabCompleter {
             }
         }};
 
-        return completions.stream()
-                .filter(s -> s.startsWith(args[args.length - 1].toLowerCase()))
-                .collect(Collectors.toList());
+        return formatCompletions(completions, args);
     }
 }

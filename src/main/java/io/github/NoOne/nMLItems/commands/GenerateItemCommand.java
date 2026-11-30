@@ -1,5 +1,6 @@
 package io.github.NoOne.nMLItems.commands;
 
+import io.github.NoOne.nMLCommands.CompletionFormatter;
 import io.github.NoOne.nMLItems.itemDictionary.GardenModifiers;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -13,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class GenerateItemCommand implements CommandExecutor, TabCompleter {
+public class GenerateItemCommand implements CommandExecutor, TabCompleter, CompletionFormatter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {

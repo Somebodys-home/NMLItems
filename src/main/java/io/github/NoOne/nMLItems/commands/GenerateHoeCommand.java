@@ -1,5 +1,6 @@
 package io.github.NoOne.nMLItems.commands;
 
+import io.github.NoOne.nMLCommands.CompletionFormatter;
 import io.github.NoOne.nMLItems.enums.ItemRarity;
 import io.github.NoOne.nMLItems.itemDictionary.Hoes;
 import org.bukkit.command.Command;
@@ -13,9 +14,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-public class GenerateHoeCommand implements CommandExecutor, TabCompleter {
+public class GenerateHoeCommand implements CommandExecutor, TabCompleter, CompletionFormatter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
@@ -39,9 +39,7 @@ public class GenerateHoeCommand implements CommandExecutor, TabCompleter {
             }
         }};
 
-        return completions.stream()
-                .filter(s -> s.startsWith(args[args.length - 1].toLowerCase()))
-                .collect(Collectors.toList());
+        return formatCompletions(completions, args);
     }
 }
 

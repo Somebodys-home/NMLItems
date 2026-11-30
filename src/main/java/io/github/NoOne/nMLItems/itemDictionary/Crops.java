@@ -2,7 +2,10 @@ package io.github.NoOne.nMLItems.itemDictionary;
 
 import io.github.NoOne.nMLItems.ItemCreator;
 import io.github.NoOne.nMLItems.ItemSystem;
-import io.github.NoOne.nMLItems.enums.*;
+import io.github.NoOne.nMLItems.enums.CropType;
+import io.github.NoOne.nMLItems.enums.IngredientType;
+import io.github.NoOne.nMLItems.enums.ItemStat;
+import io.github.NoOne.nMLItems.enums.SeedType;
 import net.matrixcreations.libraries.MatrixColorAPI;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -19,19 +22,16 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.ITEM_MODEL;
 
 public class Crops {
     public static ItemStack wheatBundle(int level, double stars, int amount) {
-        HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
-            put(HEALTH, calculateCropStatValue(CropType.WHEAT_BUNDLE, level, stars));
-        }};
         ItemStack wheatBundle = ItemCreator.createItem(
                 Material.WHEAT,
                 amount,
-                "§6Wheat Bundle",
-                List.of(
-                        "§8Lv. " + level + " Crop",
-                        "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
-                )
+                makeName(CropType.WHEAT_BUNDLE),
+                makeDefaultLore(level, stars)
         );
+
+        HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
+            put(HEALTH, roundValue(Math.max(level / 2.0, 1)));
+        }};
 
         setCropKeys(wheatBundle, CropType.WHEAT_BUNDLE, level, stars);
         ItemSystem.setStats(wheatBundle, itemStats);
@@ -40,21 +40,16 @@ public class Crops {
     }
 
     public static ItemStack sugarCane(int level, double stars, int amount, boolean displayItem) {
-        String levelLine = "§8Lv. " + level + " Crop";
-        String starLine = "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >";
-        HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
-            put(SPEED, calculateCropStatValue(CropType.SUGAR_CANE, level, stars));
-        }};
         ItemStack sugarCane = ItemCreator.createItem(
                 Material.SUGAR_CANE,
                 amount,
-                "§aSugar Cane",
-                List.of(
-                        levelLine,
-                        "",
-                        starLine
-                )
+                makeName(CropType.SUGAR_CANE),
+                makeDefaultLore(level, stars)
         );
+
+        HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
+            put(SPEED, roundValue(Math.max(level / 3.0, 1)));
+        }};
 
         setCropAndSeedKeys(sugarCane, CropType.SUGAR_CANE, SeedType.SUGAR_CANE, level, stars);
         ItemSystem.setStats(sugarCane, itemStats);
@@ -71,12 +66,8 @@ public class Crops {
         ItemStack jadeFlower = ItemCreator.createItem(
                 Material.AZURE_BLUET,
                 amount,
-                MatrixColorAPI.process("<SOLID:#00A86B>Jade Flower"),
-                List.of(
-                        "§8Lv. " + level + " Crop",
-                        "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
-                )
+                makeName(CropType.JADE_FLOWER),
+                makeDefaultLore(level, stars)
         );
 
         setCropKeys(jadeFlower, CropType.JADE_FLOWER, level, stars);
@@ -84,9 +75,6 @@ public class Crops {
     }
 
     public static ItemStack rhubarb(int level, double stars, int amount, boolean displayItem) {
-        HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
-            put(PHYSICAL_DAMAGE, calculateCropStatValue(CropType.RHUBARB, level, stars));
-        }};
         ItemStack rhubarb = ItemCreator.createItem(
                 Material.MANGROVE_PROPAGULE,
                 amount,
@@ -96,9 +84,13 @@ public class Crops {
                         "",
                         "§7§oRhuBARB indeed. Ow.",
                         "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
+                        ItemSystem.makeStarLine(stars)
                 )
         );
+
+        HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
+            put(PHYSICAL_DAMAGE, roundValue((int) Math.round(level * 1.5)));
+        }};
 
         setCropKeys(rhubarb, CropType.RHUBARB, level, stars);
         setIngredientKeys(rhubarb, IngredientType.RHUBARB);
@@ -111,17 +103,6 @@ public class Crops {
         }
 
         return rhubarb;
-    }
-
-    public static double calculateCropStatValue(CropType cropType, int level, double stars) {
-        double value = switch (cropType) {
-            case WHEAT_BUNDLE -> Math.max(level / 2.0, 1);
-            case SUGAR_CANE -> Math.max(level / 3.0, 1);
-            case RHUBARB -> (int) Math.round(level * 1.5);
-            default -> 1;
-        } * MaterialStars.getStarMultiplier(MaterialStars.toMaterialStars(stars));
-
-        return new BigDecimal(value).setScale(2, RoundingMode.HALF_UP).doubleValue();
     }
 
     private static void setCropKeys(ItemStack itemStack, CropType cropType, int level, double stars) {
@@ -140,5 +121,21 @@ public class Crops {
     private static void setIngredientKeys(ItemStack itemStack, IngredientType ingredientType) {
         ItemSystem.setItemType(itemStack, INGREDIENT);
         ItemSystem.setIngredientType(itemStack, ingredientType);
+    }
+
+    public static double roundValue(double value) {
+        return new BigDecimal(value).setScale(2, RoundingMode.HALF_UP).doubleValue();
+    }
+
+    public static String makeName(CropType cropType) {
+        return MatrixColorAPI.process(cropType.toColor() + cropType);
+    }
+
+    public static List<String> makeDefaultLore(int level, double stars) {
+        return List.of(
+                "§8Lv. " + level + " Crop",
+                "",
+                ItemSystem.makeStarLine(stars)
+        );
     }
 }

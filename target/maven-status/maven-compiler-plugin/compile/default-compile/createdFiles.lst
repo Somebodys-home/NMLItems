@@ -9,7 +9,6 @@ io\github\NoOne\nMLItems\commands\GenerateArmorCommand.class
 io\github\NoOne\nMLItems\commands\GenerateWeaponCommand.class
 io\github\NoOne\nMLItems\itemDictionary\Hoes.class
 io\github\NoOne\nMLItems\itemDictionary\Ingredients.class
-io\github\NoOne\nMLItems\itemDictionary\Crops$4.class
 io\github\NoOne\nMLItems\commands\GenerateOffhandCommand$1.class
 io\github\NoOne\nMLItems\enums\CropType.class
 io\github\NoOne\nMLItems\itemDictionary\GardenModifiers.class
@@ -35,7 +34,6 @@ io\github\NoOne\nMLItems\itemDictionary\Miscellaneous.class
 io\github\NoOne\nMLItems\itemDictionary\Weapons$2.class
 io\github\NoOne\nMLItems\itemDictionary\Quivers.class
 io\github\NoOne\nMLItems\enums\ItemStat.class
-io\github\NoOne\nMLItems\enums\MaterialStars.class
 io\github\NoOne\nMLItems\itemDictionary\Hoes$1.class
 io\github\NoOne\nMLItems\itemDictionary\Weapons$1.class
 io\github\NoOne\nMLItems\itemDictionary\Armor$1.class

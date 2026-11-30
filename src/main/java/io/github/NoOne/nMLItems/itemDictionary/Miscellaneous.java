@@ -2,22 +2,12 @@ package io.github.NoOne.nMLItems.itemDictionary;
 
 import io.github.NoOne.nMLItems.ItemCreator;
 import io.github.NoOne.nMLItems.ItemSystem;
-import io.github.NoOne.nMLItems.NMLItems;
-import io.github.NoOne.nMLItems.enums.IngredientType;
-import io.github.NoOne.nMLItems.enums.ItemType;
-import io.github.NoOne.nMLItems.enums.MaterialStars;
-import net.matrixcreations.libraries.MatrixColorAPI;
 import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataContainer;
-import org.bukkit.persistence.PersistentDataType;
 
 import java.util.List;
 
-import static io.github.NoOne.nMLItems.enums.ItemType.INGREDIENT;
 import static io.github.NoOne.nMLItems.enums.ItemType.MISC;
 
 public class Miscellaneous {
@@ -26,7 +16,7 @@ public class Miscellaneous {
         ItemStack burntFood = ItemCreator.createItem(
                 Material.GUNPOWDER,
                 previousFood.getAmount(),
-                MatrixColorAPI.process("§7Burnt " + name),
+                "§7Burnt " + name,
                 List.of(
                         "§8Lv. §kX §r§8Mistake",
                         "",

@@ -4,7 +4,6 @@ import io.github.NoOne.nMLItems.ItemCreator;
 import io.github.NoOne.nMLItems.ItemSystem;
 import io.github.NoOne.nMLItems.enums.IngredientType;
 import io.github.NoOne.nMLItems.enums.ItemStat;
-import io.github.NoOne.nMLItems.enums.MaterialStars;
 import net.matrixcreations.libraries.MatrixColorAPI;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -20,7 +19,7 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.*;
 
 public class Ingredients {
     public static ItemStack flour(ItemStack grain, int amount) {
-        String firstName = grain.getItemMeta().getDisplayName().substring(2).split(" ")[0];
+        String firstName = ChatColor.stripColor(grain.getItemMeta().getDisplayName().split(" ")[0]);
         int level = ItemSystem.getLevel(grain);
         double stars = ItemSystem.getStars(grain);
         HashMap<ItemStat, Double> itemStats = ItemSystem.getAllStats(grain);
@@ -28,11 +27,7 @@ public class Ingredients {
                 Material.SUGAR,
                 amount,
                 MatrixColorAPI.process("<SOLID:#f0e5c7>" + firstName + " Flour"),
-                List.of(
-                        "§8Lv. " + level + " Ingredient",
-                        "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
-                )
+                makeDefaultLore(level, stars)
         );
 
         setIngredientKeys(flour, IngredientType.FLOUR, level, stars);
@@ -42,46 +37,36 @@ public class Ingredients {
     }
 
     public static ItemStack bottleOfWater(int level, double stars, int amount) {
-        ItemStack bottleOfWater = ItemCreator.createItem(
-                Material.POTION,
-                amount,
-                MatrixColorAPI.process("§bBottle of Water"),
-                List.of(
-                        "§8Lv. " + level + " Ingredient",
-                        "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
-                )
-        );
+        ItemStack bottleOfWater = ItemCreator.createItem(Material.POTION, amount, "§bBottle of Water", makeDefaultLore(level, stars));
 
         bottleOfWater.unsetData(POTION_CONTENTS);
         setIngredientKeys(bottleOfWater, IngredientType.WATER, level, stars);
         return bottleOfWater;
     }
 
-    public static ItemStack pieCrust(List<ItemStack> itemsUsed, int level, double stars, int amount) {
+    public static ItemStack pieCrust(List<ItemStack> itemsUsed, int amount) {
         HashMap<ItemStat, Double> itemStats = new HashMap<>();
+        int level = 0;
+        double stars = 0;
+
+        // the pie crust stats are all the stats of the used items combined
+        // the level/stars are the average of the used items
+        for (ItemStack itemStack : itemsUsed) {
+            ItemSystem.getAllStats(itemStack).forEach((stat, value) -> itemStats.merge(stat, value, Double::sum));
+            level += ItemSystem.getLevel(itemStack);
+            stars +=ItemSystem.getStars(itemStack);
+        }
+
+        level /= itemsUsed.size();
+        stars /= itemsUsed.size();
+        stars = Math.round(stars * 2) / 2.0; // 1 - 5 stars, rounding up to the nearest half number
+
         ItemStack pieCrust = ItemCreator.createItem(
                 Material.MUSHROOM_STEW,
                 amount,
                 MatrixColorAPI.process("<SOLID:#f0e5c7>Pie Crust"),
-                List.of(
-                        "§8Lv. " + level + " Ingredient",
-                        "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
-                )
+                makeDefaultLore(level, stars)
         );
-
-        for (ItemStack itemStack : itemsUsed) {
-            HashMap<ItemStat, Double> itemStat =  ItemSystem.getAllStats(itemStack);
-
-            for (Map.Entry<ItemStat, Double> entry : itemStat.entrySet()) {
-                if (itemStats.containsKey(entry.getKey())) {
-                    itemStats.put(entry.getKey(), itemStats.get(entry.getKey()) + entry.getValue());
-                } else {
-                    itemStats.put(entry.getKey(), entry.getValue());
-                }
-            }
-        }
 
         setIngredientKeys(pieCrust, IngredientType.PIE_CRUST, level, stars);
         ItemSystem.setStats(pieCrust, itemStats);
@@ -91,23 +76,19 @@ public class Ingredients {
     }
 
     // baked pie crusts are made from either baking one or emptying a filled one
+    // so it doesn't inherit/multiply any stats
     public static ItemStack bakedPieCrust(ItemStack pieCrust) {
         int level = ItemSystem.getLevel(pieCrust);
         double stars = ItemSystem.getStars(pieCrust);
-        HashMap<ItemStat, Double> itemStats = ItemSystem.getAllStats(pieCrust);
         ItemStack bakedPieCrust = ItemCreator.createItem(
                 Material.BOWL,
                 pieCrust.getAmount(),
                 MatrixColorAPI.process("<SOLID:#DB9015>Baked Pie Crust"),
-                List.of(
-                        "§8Lv. " + level + " Ingredient",
-                        "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
-                )
+                makeDefaultLore(level, stars)
         );
 
         setIngredientKeys(bakedPieCrust, IngredientType.BAKED_PIE_CRUST, level, stars);
-        ItemSystem.setStats(bakedPieCrust, itemStats);
+        ItemSystem.setStats(bakedPieCrust, ItemSystem.getAllStats(pieCrust));
         ItemSystem.updateMaterialItemLoreWithStats(bakedPieCrust);
         bakedPieCrust.setData(ITEM_MODEL, new NamespacedKey("nml", "baked_pie_crust"));
         bakedPieCrust.setData(MAX_STACK_SIZE, 1);
@@ -117,9 +98,13 @@ public class Ingredients {
     public static ItemStack filledPieCrust(List<ItemStack> filledItems, ItemStack bakedPieCrust) {
         int level = ItemSystem.getLevel(bakedPieCrust);
         double stars = ItemSystem.getStars(bakedPieCrust);
-        List<String> lore = new ArrayList<>(List.of("§8Lv. " + level + " Ingredient", "", "§7§nFilled with:"));
         LinkedHashMap<String, Integer> filledMap = new LinkedHashMap<>();
         HashMap<ItemStat, Double> itemStats = ItemSystem.getAllStats(bakedPieCrust);
+        List<String> lore = new ArrayList<>(List.of(
+                "§8Lv. " + level + " Ingredient",
+                "",
+                "§7§nFilled with:"
+        ));
 
         for (ItemStack itemStack : filledItems) { // putting the list of items into a map to count em
             String name = itemStack.getItemMeta().getDisplayName();
@@ -152,7 +137,7 @@ public class Ingredients {
             lore.add(string);
         }
 
-        lore.addAll(List.of("", "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"));
+        lore.addAll(List.of("", ItemSystem.makeStarLine(stars)));
 
         ItemStack filledPieCrust = ItemCreator.createItem(Material.BOWL, bakedPieCrust.getAmount(), MatrixColorAPI.process("<SOLID:#DB9015>Filled Pie Crust"), lore);
 
@@ -168,16 +153,7 @@ public class Ingredients {
     public static ItemStack sugar(ItemStack sugarCane, int amount) {
         int level = ItemSystem.getLevel(sugarCane);
         double stars = ItemSystem.getStars(sugarCane);
-        ItemStack sugar = ItemCreator.createItem(
-                Material.SUGAR,
-                amount,
-                MatrixColorAPI.process("<SOLID:#e6faf7>Sugar"),
-                List.of(
-                        "§8Lv. " + level + " Ingredient",
-                        "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
-                )
-        );
+        ItemStack sugar = ItemCreator.createItem(Material.SUGAR, amount, MatrixColorAPI.process("<SOLID:#e6faf7>Sugar"), makeDefaultLore(level, stars));
 
         setIngredientKeys(sugar, IngredientType.SUGAR, level, stars);
         ItemSystem.setStats(sugar, ItemSystem.getAllStats(sugarCane));
@@ -193,6 +169,14 @@ public class Ingredients {
         } else {
             return new ItemStack[0];
         }
+    }
+
+    public static List<String> makeDefaultLore(int level, double stars) {
+        return List.of(
+                "§8Lv. " + level + " Ingredient",
+                "",
+                ItemSystem.makeStarLine(stars)
+        );
     }
 
     private static void setIngredientKeys(ItemStack itemStack, IngredientType ingredientType, int level, double stars) {

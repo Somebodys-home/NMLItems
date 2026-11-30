@@ -5,7 +5,6 @@ import io.github.NoOne.nMLItems.ItemSystem;
 import io.github.NoOne.nMLItems.enums.FoodType;
 import io.github.NoOne.nMLItems.enums.ItemStat;
 import io.github.NoOne.nMLItems.enums.ItemType;
-import io.github.NoOne.nMLItems.enums.MaterialStars;
 import net.matrixcreations.libraries.MatrixColorAPI;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -18,11 +17,13 @@ import static io.github.NoOne.nMLItems.enums.FoodType.RHUBARB_PIE;
 import static io.papermc.paper.datacomponent.DataComponentTypes.ITEM_MODEL;
 import static io.papermc.paper.datacomponent.DataComponentTypes.MAX_STACK_SIZE;
 
+// note about food: all of them have to be golden apples for them to be consumable at full hunger
 public class Food {
     public static ItemStack rhubarbPie(ItemStack filledPieCrust, int level, double stars, int amount) {
         HashMap<ItemStat, Double> itemStats = new HashMap<>();
         HashMap<ItemStat, Double> filledPieCrustStats = ItemSystem.getAllStats(filledPieCrust);
 
+        // gets all the stats from every item that are in the filled pie crust
         for (ItemStack itemStack : Ingredients.getAllItemsInPieCrust(filledPieCrust)) {
             HashMap<ItemStat, Double> itemStat = ItemSystem.getAllStats(itemStack);
 
@@ -35,6 +36,7 @@ public class Food {
             }
         }
 
+        // combines all of the stats of the filled pie crust and the combined stats of all the items in the crust
         for (Map.Entry<ItemStat, Double> entry : filledPieCrustStats.entrySet()) {
             if (itemStats.containsKey(entry.getKey())) {
                 itemStats.put(entry.getKey(), itemStats.get(entry.getKey()) + entry.getValue());
@@ -44,7 +46,7 @@ public class Food {
         }
 
         ItemStack rhubarbPie = ItemCreator.createItem(
-                Material.APPLE,
+                Material.GOLDEN_APPLE,
                 amount,
                 MatrixColorAPI.process(RHUBARB_PIE.toColor() + "Rhubarb Pie"),
                 List.of(
@@ -53,7 +55,7 @@ public class Food {
                         "§7§oThe gap moe of baked food;",
                         "§7§oonce prickly, now made sweet.",
                         "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
+                        ItemSystem.makeStarLine(stars)
                 )
         );
 

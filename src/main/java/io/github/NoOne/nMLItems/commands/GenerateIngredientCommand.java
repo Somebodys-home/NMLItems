@@ -1,5 +1,6 @@
 package io.github.NoOne.nMLItems.commands;
 
+import io.github.NoOne.nMLCommands.CompletionFormatter;
 import io.github.NoOne.nMLItems.itemDictionary.Crops;
 import io.github.NoOne.nMLItems.itemDictionary.Ingredients;
 import org.bukkit.command.Command;
@@ -13,9 +14,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-public class GenerateIngredientCommand implements CommandExecutor, TabCompleter {
+public class GenerateIngredientCommand implements CommandExecutor, TabCompleter, CompletionFormatter {
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
@@ -31,8 +31,7 @@ public class GenerateIngredientCommand implements CommandExecutor, TabCompleter 
                             Crops.wheatBundle(1, 1, 1),
                             Crops.wheatBundle(1, 1, 1),
                             Ingredients.bottleOfWater(1, 1, 1)
-                    ),
-                    level, stars, amount
+                    ), amount
             );
             ItemStack bakedPieCrust = Ingredients.bakedPieCrust(pieCrust);
             ItemStack filledPieCrust = Ingredients.filledPieCrust(List.of(bakedPieCrust), bakedPieCrust);
@@ -60,10 +59,8 @@ public class GenerateIngredientCommand implements CommandExecutor, TabCompleter 
                 case 4 -> add("<amount>");
             }
         }};
-
-        return completions.stream()
-                .filter(s -> s.startsWith(args[args.length - 1].toLowerCase()))
-                .collect(Collectors.toList());
+        
+        return formatCompletions(completions, args);
     }
 }
 

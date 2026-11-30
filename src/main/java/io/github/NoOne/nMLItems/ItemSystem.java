@@ -372,6 +372,33 @@ public class ItemSystem {
         }
     }
 
+    public static String makeStarLine(double stars) {
+        String emoji = "";
+        if (stars == 0.5) {
+            emoji = "⯪";
+        } else if (stars == 1.0) {
+            emoji = "★";
+        } else if (stars == 1.5) {
+            emoji = "★⯪";
+        } else if (stars == 2.0) {
+            emoji = "★★";
+        } else if (stars == 2.5) {
+            emoji = "★★⯪";
+        } else if (stars == 3.0) {
+            emoji = "★★★";
+        } else if (stars == 3.5) {
+            emoji = "★★★⯪";
+        } else if (stars == 4.0) {
+            emoji = "★★★★";
+        } else if (stars == 4.5) {
+            emoji = "★★★★⯪";
+        } else if (stars == 5.0) {
+            emoji = "★★★★★";
+        }
+
+        return "§6 < " + emoji + " >";
+    }
+
     public static int getLevel(ItemStack itemStack) {
         if (itemStack != null && itemStack.hasItemMeta()) {
             PersistentDataContainer pdc = itemStack.getItemMeta().getPersistentDataContainer();

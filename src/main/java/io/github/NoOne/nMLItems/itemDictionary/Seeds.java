@@ -2,7 +2,6 @@ package io.github.NoOne.nMLItems.itemDictionary;
 
 import io.github.NoOne.nMLItems.ItemCreator;
 import io.github.NoOne.nMLItems.ItemSystem;
-import io.github.NoOne.nMLItems.enums.MaterialStars;
 import io.github.NoOne.nMLItems.enums.SeedType;
 import net.matrixcreations.libraries.MatrixColorAPI;
 import org.bukkit.Material;
@@ -21,7 +20,7 @@ public class Seeds {
                 List.of(
                         "§8Lv. " + level + " Seed",
                         "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
+                        ItemSystem.makeStarLine(stars)
                 )
         );
 
@@ -41,7 +40,7 @@ public class Seeds {
                 List.of(
                         "§8Lv. " + level + " Seed",
                         "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
+                        ItemSystem.makeStarLine(stars)
                 )
         );
 
@@ -61,7 +60,7 @@ public class Seeds {
                 List.of(
                         "§8Lv. " + level + " Seed",
                         "",
-                        "§6 < " + MaterialStars.getMaterialStarsEmoji(stars) + " >"
+                        ItemSystem.makeStarLine(stars)
                 )
         );
 
