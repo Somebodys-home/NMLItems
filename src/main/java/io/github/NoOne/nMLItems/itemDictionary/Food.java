@@ -5,6 +5,7 @@ import io.github.NoOne.nMLItems.ItemSystem;
 import io.github.NoOne.nMLItems.enums.FoodType;
 import io.github.NoOne.nMLItems.enums.ItemStat;
 import io.github.NoOne.nMLItems.enums.ItemType;
+import io.papermc.paper.datacomponent.item.FoodProperties;
 import net.matrixcreations.libraries.MatrixColorAPI;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -14,11 +15,12 @@ import org.bukkit.inventory.meta.ItemMeta;
 import java.util.*;
 
 import static io.github.NoOne.nMLItems.enums.FoodType.RHUBARB_PIE;
-import static io.papermc.paper.datacomponent.DataComponentTypes.ITEM_MODEL;
-import static io.papermc.paper.datacomponent.DataComponentTypes.MAX_STACK_SIZE;
+import static io.papermc.paper.datacomponent.DataComponentTypes.*;
 
-// note about food: all of them have to be golden apples for them to be consumable at full hunger
+// note: keep in mind Consumable.builder(), might be handy later for snacks
 public class Food {
+    private static FoodProperties foodProperties = FoodProperties.food().canAlwaysEat(true).nutrition(0).saturation(0).build();
+
     public static ItemStack rhubarbPie(ItemStack filledPieCrust, int level, double stars, int amount) {
         HashMap<ItemStat, Double> itemStats = new HashMap<>();
         HashMap<ItemStat, Double> filledPieCrustStats = ItemSystem.getAllStats(filledPieCrust);
@@ -46,7 +48,7 @@ public class Food {
         }
 
         ItemStack rhubarbPie = ItemCreator.createItem(
-                Material.GOLDEN_APPLE,
+                Material.APPLE,
                 amount,
                 MatrixColorAPI.process(RHUBARB_PIE.toColor() + "Rhubarb Pie"),
                 List.of(
@@ -65,6 +67,7 @@ public class Food {
         addServingsToLore(rhubarbPie, RHUBARB_PIE);
         rhubarbPie.setData(ITEM_MODEL, new NamespacedKey("nml", "rhubarb_pie"));
         rhubarbPie.setData(MAX_STACK_SIZE, 1);
+        rhubarbPie.setData(FOOD, foodProperties);
         return rhubarbPie;
     }
 
