@@ -9,7 +9,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public class NameGenerator {
     public static String generateItemName(ItemType type, ItemType type2, ItemRarity rarity) {
         ArrayList<String> possibleAdjectives = new ArrayList<>(){{ // all the possible adjectives a name can have
-            addAll(List.of("Violent", "Gay"));
+            addAll(List.of("Violent", "Gay", "Nobodies'"));
         }};
         ArrayList<String> possibleNames = new ArrayList<>(){{ // all the possible names
             if (Arrays.stream(ItemType.getAllArmorTypes()).toList().contains(type)) {
@@ -40,27 +40,27 @@ public class NameGenerator {
                 nameSegments = new String[2];
                 possibleAdjectives.addAll(List.of("Garbage", "Awful", "Pitiful", "You Deserve This", "Disgusting", "Be Better,",
                         "Babies' First", "Oh God That", "Rotten", "Poor", "Degrading", "Forgotten", "Racist", "Not Your Average", "Beguiled", "Exiled", "Rusty",
-                        "Nobodies'", "Cheap", "Cringe", "Blackened", "Disappointing", "Tarnished", "The Worst", "Pitiful", "Gross", "F*cked", "Damned", "Wooden", "Old",
+                        "Cheap", "Cringe", "Blackened", "Disappointing", "Tarnished", "The Worst", "Pitiful", "Gross", "F*cked Up", "Damned", "Wooden", "Old",
                         "Ancient", "Dusty", "Musty", "Rank", "F*ck That", "Unstable", "Moldy", "Broken", "Narcissistic", "Annoying", "Shoddy", "Upside-down",
                         "Inside-out", "Stone", "Crusty", "Banished", "Pawn's", "Enslaved", "Terrible", "Ill", "Sickening", "Abhorrent", "Grayscale", "Grey", "Gray",
-                        "Shredded", "Torn Apart", "A Fool's", "Tricked", "Hoodwinked", "Bloodied", "Bruised", "Banged Up", "F*cked Up", "Toy", "Chopped", "Abused"));
+                        "Shredded", "Torn Apart", "A Fool's", "Tricked", "Hoodwinked", "Bloodied", "Bruised", "Banged Up", "Toy", "Chopped", "Abused"));
             }
             case UNCOMMON -> {
                 nameSegments = new String[2];
-                possibleAdjectives.addAll(List.of("Alright", "Lifelong", "Based", "Neato", "Goofy Ass", "Nobodies'", "Knave's", "Swood", "Reen",
+                possibleAdjectives.addAll(List.of("Alright", "Lifelong", "Based", "Neato", "Goofy Ass", "Knave's", "Swood", "Reen",
                         "Green", "Copper", "Usable", "Decent", "Okay", "Balanced", "Rook's", "Bashful", "Iron-Clad", "Stalwart", "Good Enough", "Just Okay",
                         "Bouncy", "Jiggly"));
             }
             case RARE -> {
                 nameSegments = new String[3];
                 possibleAdjectives.addAll(List.of("Pretty Good", "Solid", "Well-Made", "Lifelong", "Based", "Almost Mythical", "Neato",
-                        "Goofy Ass", "Nobodies'", "Blueb", "Cool", "Aqua", "Aquamarine", "Blue", "Close Enough", "Beloved", "Knight's", "Bishop's", "Blessed",
+                        "Goofy Ass", "Blueb", "Cool", "Aqua", "Aquamarine", "Blue", "Close Enough", "Beloved", "Knight's", "Bishop's", "Blessed",
                         "Exalted", "Iron-Clad", "Stalwart", "Beautiful"));
             }
             case MYTHICAL -> {
                 nameSegments = new String[3];
                 possibleAdjectives.addAll(List.of("Amazing", "Godly", "King's", "Queen's", "Fabled", "Based", "Legendary", "Goofy Ass",
-                        "Nobodies'", "Perfect", "Faceguy's", "Facelady's", "Purple", "Epic", "Awesome", "Adorned", "Golden", "Beloved", "Blessed", "Exalted",
+                        "Perfect", "Faceguy's", "Facelady's", "Purple", "Epic", "Awesome", "Adorned", "Golden", "Beloved", "Blessed", "Exalted",
                         "Empyrean", "Loved", "Stalwart", "Beautiful"));
             }
         }
