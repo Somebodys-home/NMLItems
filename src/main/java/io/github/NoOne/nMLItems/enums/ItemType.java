@@ -155,4 +155,8 @@ public enum ItemType {
     public static ItemType[] getAllWeaponTypes() {
         return new ItemType[]{SWORD, DAGGER, AXE, HAMMER, SPEAR, GLOVE, BOW, WAND, STAFF, CATALYST};
     }
+
+    public static ItemType[] getAllArmorTypes() {
+        return new ItemType[]{HELMET, CHESTPLATE, LEGGINGS, BOOTS};
+    }
 }

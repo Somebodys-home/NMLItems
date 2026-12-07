@@ -17,11 +17,7 @@ public class Seeds {
                 Material.WHEAT_SEEDS,
                 amount,
                 "§6Wheat Seeds",
-                List.of(
-                        "§8Lv. " + level + " Seed",
-                        "",
-                        ItemSystem.makeStarLine(stars)
-                )
+                makeDefaultLore(level, stars)
         );
 
         if (displayItem) {
@@ -37,11 +33,7 @@ public class Seeds {
                 Material.WHEAT_SEEDS,
                 amount,
                 MatrixColorAPI.process("<SOLID:#00A86B>Jade Seeds"),
-                List.of(
-                        "§8Lv. " + level + " Seed",
-                        "",
-                        ItemSystem.makeStarLine(stars)
-                )
+                makeDefaultLore(level, stars)
         );
 
         if (displayItem) {
@@ -57,11 +49,7 @@ public class Seeds {
                 Material.MELON_SEEDS,
                 amount,
                 MatrixColorAPI.process("<SOLID:#FC035A>Rhubarb Seeds"),
-                List.of(
-                        "§8Lv. " + level + " Seed",
-                        "",
-                        ItemSystem.makeStarLine(stars)
-                )
+                makeDefaultLore(level, stars)
         );
 
         if (displayItem) {
@@ -77,5 +65,13 @@ public class Seeds {
         ItemSystem.setLevel(itemStack, level);
         ItemSystem.setStars(itemStack, stars);
         ItemSystem.setSeedType(itemStack, seedType);
+    }
+
+    private static List<String> makeDefaultLore(int level, double stars) {
+        return List.of(
+                "§8Lv. " + level + " Seed",
+                "",
+                ItemSystem.makeStarLine(stars)
+        );
     }
 }

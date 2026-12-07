@@ -22,6 +22,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import static io.github.NoOne.nMLItems.enums.ItemRarity.COMMON;
 import static io.github.NoOne.nMLItems.enums.ItemStat.*;
 import static io.github.NoOne.nMLItems.enums.ItemType.*;
+import static io.papermc.paper.datacomponent.DataComponentTypes.ITEM_MODEL;
 
 public class Weapons {
     public static ItemStack generateWeapon(Player receiver, ItemType itemType, ItemRarity rarity, int level) {
@@ -31,7 +32,7 @@ public class Weapons {
                 ""
         ));
 
-        lore.addAll(makeWeaponASCIIArt(itemType));
+        lore.addAll(makeASCIIArt(itemType));
 
         ItemStack weapon = ItemCreator.createItem(itemType.toMaterial(), name, lore);
         ItemMeta meta = weapon.getItemMeta();
@@ -53,6 +54,8 @@ public class Weapons {
 
         if (itemType == BOW) {
             weapon.addEnchantment(Enchantment.INFINITY, 1);
+        } else if (itemType == HAMMER) {
+            weapon.setData(ITEM_MODEL, new NamespacedKey("nml", "hammer"));
         }
 
         return weapon;
@@ -161,25 +164,25 @@ public class Weapons {
         weapon.setItemMeta(meta);
     }
 
-    private static List<String> makeWeaponASCIIArt(ItemType type) {
-        List<String> ASCII = new ArrayList<>();
+    private static List<String> makeASCIIArt(ItemType type) {
+        ArrayList<String> ASCII = new ArrayList<>();
 
         if (type == SWORD) {
             ASCII.add("§7        />______________");
             ASCII.add("§7♦#####[]______________>");
             ASCII.add("§7        \\>");
         } else if (type == DAGGER) {
-            ASCII.add("§7    ʃ                      ʃ");
-            ASCII.add("§7♦##|======-  -======|##♦");
-            ASCII.add("§7    ʃ                      ʃ");
+            ASCII.add("§7     ʃ                      ʃ ");
+            ASCII.add("§7 ♦##|======-  -======|##♦ ");
+            ASCII.add("§7     ʃ                      ʃ ");
         } else if (type == AXE) {
-            ASCII.add("§7                           /\\");
-            ASCII.add("§7♦===============######");
-            ASCII.add("§7                       \\_____/");
+            ASCII.add("§7                        /\\");
+            ASCII.add("§7♦=============######");
+            ASCII.add("§7                    \\_____/");
         } else if (type == HAMMER) {
-            ASCII.add("§7             ╔══╗");
-            ASCII.add("§7♦=======♦|███|♦");
-            ASCII.add("§7             ╚══╝");
+            ASCII.add("§7                ╔══╗");
+            ASCII.add("§7   ♦=======♦|███|♦");
+            ASCII.add("§7                ╚══╝");
         } else if (type == SPEAR) {
             ASCII.add("§7                           \\`-._");
             ASCII.add("§7♦========♦========♦   _>");
@@ -193,13 +196,13 @@ public class Weapons {
             ASCII.add("§7  ︷__♦__︷        >>----▷");
             ASCII.add("§7/ˍˍˍˍˍˍˍˍˍˍˍˍˍˍˍˍˍ\\  ◁----<<");
         } else if (type == WAND) {
-            ASCII.add("§7            * ╲  ╱  *");
-            ASCII.add("§7♦========< ⭐ >");
-            ASCII.add("§7          *   ╱  ╲   *");
+            ASCII.add("§7             * ╲  ╱  *");
+            ASCII.add("§7 ♦========< ⭐ >");
+            ASCII.add("§7           *   ╱  ╲   *");
         } else if (type == STAFF) {
-            ASCII.add("§7                   *        ╗  ╲  ╱");
-            ASCII.add("§7♦========♦========♦║ < ⭐ > ");
-            ASCII.add("§7      *                 *   ╝  ╱  ╲");
+            ASCII.add("§7     *            *          ╗  ╲  ╱");
+            ASCII.add("§7 ♦========♦========♦║ < ⭐ > ");
+            ASCII.add("§7           *             *   ╝  ╱  ╲");
         } else if (type == CATALYST) {
             ASCII.add("§7          /‾‾/   \\‾‾\\");
             ASCII.add("§7         <   |  ♦  |   >");

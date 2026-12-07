@@ -13,6 +13,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.*;
 
 import static io.github.NoOne.nMLItems.enums.ItemType.*;
@@ -374,6 +376,7 @@ public class ItemSystem {
 
     public static String makeStarLine(double stars) {
         String emoji = "";
+
         if (stars == 0.5) {
             emoji = "⯪";
         } else if (stars == 1.0) {
@@ -397,6 +400,10 @@ public class ItemSystem {
         }
 
         return "§6 < " + emoji + " >";
+    }
+
+    public static String formatNumber(double value) {
+        return new BigDecimal(value).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
     }
 
     public static int getLevel(ItemStack itemStack) {
@@ -460,6 +467,10 @@ public class ItemSystem {
         }
 
         return 0;
+    }
+
+    public static double roundNumber(double value) {
+        return new BigDecimal(value).setScale(2, RoundingMode.HALF_UP).doubleValue();
     }
 
     public static boolean hasStat(ItemStack itemStack, ItemStat itemStat) {

@@ -11,8 +11,6 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.HashMap;
 import java.util.List;
 
@@ -30,7 +28,7 @@ public class Crops {
         );
 
         HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
-            put(HEALTH, roundValue(Math.max(level / 2.0, 1)));
+            put(HEALTH, ItemSystem.roundNumber(Math.max(level / 2.0, 1)));
         }};
 
         setCropKeys(wheatBundle, CropType.WHEAT_BUNDLE, level, stars);
@@ -48,7 +46,7 @@ public class Crops {
         );
 
         HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
-            put(SPEED, roundValue(Math.max(level / 3.0, 1)));
+            put(SPEED, ItemSystem.roundNumber(Math.max(level / 3.0, 1)));
         }};
 
         setCropAndSeedKeys(sugarCane, CropType.SUGAR_CANE, SeedType.SUGAR_CANE, level, stars);
@@ -89,7 +87,7 @@ public class Crops {
         );
 
         HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
-            put(PHYSICAL_DAMAGE, roundValue((int) Math.round(level * 1.5)));
+            put(PHYSICAL_DAMAGE, ItemSystem.roundNumber((int) Math.round(level * 1.5)));
         }};
 
         setCropKeys(rhubarb, CropType.RHUBARB, level, stars);
@@ -121,10 +119,6 @@ public class Crops {
     private static void setIngredientKeys(ItemStack itemStack, IngredientType ingredientType) {
         ItemSystem.setItemType(itemStack, INGREDIENT);
         ItemSystem.setIngredientType(itemStack, ingredientType);
-    }
-
-    public static double roundValue(double value) {
-        return new BigDecimal(value).setScale(2, RoundingMode.HALF_UP).doubleValue();
     }
 
     public static String makeName(CropType cropType) {
