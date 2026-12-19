@@ -63,7 +63,7 @@ public class Food {
 
         setFoodKeys(rhubarbPie, RHUBARB_PIE, level, stars);
         ItemSystem.setStats(rhubarbPie, itemStats);
-        updateFoodLoreWithEffects(rhubarbPie);
+        updateFoodLoreWithStats(rhubarbPie);
         addServingsToLore(rhubarbPie, RHUBARB_PIE);
         rhubarbPie.setData(ITEM_MODEL, new NamespacedKey("nml", "rhubarb_pie"));
         rhubarbPie.setData(MAX_STACK_SIZE, 1);
@@ -93,7 +93,7 @@ public class Food {
         ItemSystem.setFoodType(itemStack, foodType);
     }
 
-    private static void updateFoodLoreWithEffects(ItemStack itemStack) {
+    private static void updateFoodLoreWithStats(ItemStack itemStack) {
         ItemMeta meta = itemStack.getItemMeta();
         ArrayList<String> lore = new ArrayList<>(meta.getLore());
         String starString = lore.getLast();

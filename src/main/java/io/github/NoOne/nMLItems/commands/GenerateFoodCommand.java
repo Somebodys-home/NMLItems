@@ -46,7 +46,7 @@ public class GenerateFoodCommand implements CommandExecutor, TabCompleter, Compl
                             bakedPieCrust
                     );
                     ItemStack rhubarbPie = Food.rhubarbPie(filledPieCrust, level, stars, amount);
-                    
+
                     player.getInventory().addItem(rhubarbPie);
                 }
             }

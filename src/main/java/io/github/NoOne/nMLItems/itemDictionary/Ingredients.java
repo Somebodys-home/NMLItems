@@ -143,8 +143,8 @@ public class Ingredients {
 
         ItemSystem.setStats(filledPieCrust, itemStats);
         ItemSystem.updateMaterialItemLoreWithStats(filledPieCrust);
+        ItemSystem.setFilledWithItems(filledPieCrust, filledItems);
         setIngredientKeys(filledPieCrust, IngredientType.FILLED_PIE_CRUST, level, stars);
-        setFilledWithKey(filledPieCrust, filledItems);
         filledPieCrust.setData(ITEM_MODEL, new NamespacedKey("nml", "baked_pie_crust"));
         filledPieCrust.setData(MAX_STACK_SIZE, 1);
         return filledPieCrust;
@@ -184,9 +184,5 @@ public class Ingredients {
         ItemSystem.setLevel(itemStack, level);
         ItemSystem.setStars(itemStack, stars);
         ItemSystem.setIngredientType(itemStack, ingredientType);
-    }
-
-    private static void setFilledWithKey(ItemStack itemStack, List<ItemStack> filledItems) {
-        ItemSystem.setFilledWithItems(itemStack, Base64.getEncoder().encodeToString(ItemStack.serializeItemsAsBytes(filledItems)));
     }
 }

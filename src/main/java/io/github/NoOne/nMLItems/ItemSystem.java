@@ -39,46 +39,19 @@ public class ItemSystem {
 
     public static void setStat(ItemStack itemStack, ItemStat itemStat, double amount) {
         if (!hasStat(itemStack, itemStat)) {
-            if (amount == (int) amount) {
-                setStat(itemStack, itemStat, (int) amount);
-            } else {
-                ItemMeta meta = itemStack.getItemMeta();
-                PersistentDataContainer pdc = meta.getPersistentDataContainer();
-
-                if (!pdc.has(itemStatsKey)) { // logic changes if the item alr has stats set or not
-                    String statString = itemStat + "-" + amount;
-
-                    pdc.set(itemStatsKey, PersistentDataType.STRING, statString);
-                } else {
-                    String statString = pdc.get(itemStatsKey, PersistentDataType.STRING);
-
-                    statString += "/" + itemStat + "-" + amount;
-                    pdc.remove(itemStatsKey);
-                    pdc.set(itemStatsKey, PersistentDataType.STRING, statString);
-                }
-
-                itemStack.setItemMeta(meta);
-            }
-        }
-    }
-
-    public static void setStat(ItemStack itemStack, ItemStat itemStat, int amount) {
-        if (!hasStat(itemStack, itemStat)) {
             ItemMeta meta = itemStack.getItemMeta();
             PersistentDataContainer pdc = meta.getPersistentDataContainer();
+            String statString = itemStat + ":" + amount;
+            String currentStatString;
 
-            if (!pdc.has(itemStatsKey)) { // logic changes if the item alr has stats set or not
-                String statString = itemStat + "-" + amount;
-
-                pdc.set(itemStatsKey, PersistentDataType.STRING, statString);
+            if (!pdc.has(itemStatsKey)) { // either set or add to the stat string if the item alr has stats set
+                currentStatString = statString;
             } else {
-                String statString = pdc.get(itemStatsKey, PersistentDataType.STRING);
-
-                statString += "/" + itemStat + "-" + amount;
+                currentStatString = pdc.get(itemStatsKey, PersistentDataType.STRING) + "/" + statString;
                 pdc.remove(itemStatsKey);
-                pdc.set(itemStatsKey, PersistentDataType.STRING, statString);
             }
 
+            pdc.set(itemStatsKey, PersistentDataType.STRING, currentStatString);
             itemStack.setItemMeta(meta);
         }
     }
@@ -98,9 +71,8 @@ public class ItemSystem {
                 pdc.set(itemTypeKey, PersistentDataType.STRING, itemType.toString());
 
             } else {
-                String typeString = pdc.get(itemTypeKey, PersistentDataType.STRING);
+                String typeString = pdc.get(itemTypeKey, PersistentDataType.STRING) + "/" + itemType.toString();
 
-                typeString += "/" + itemType.toString();
                 pdc.remove(itemTypeKey);
                 pdc.set(itemTypeKey, PersistentDataType.STRING, typeString);
             }
@@ -187,12 +159,11 @@ public class ItemSystem {
         itemStack.setItemMeta(meta);
     }
 
-    // assumed: "filledWith" is a string of bytes as an ItemStack[]
-    public static void setFilledWithItems(ItemStack itemStack, String filledWith) {
+    public static void setFilledWithItems(ItemStack itemStack, List<ItemStack> filledItems) {
         ItemMeta meta = itemStack.getItemMeta();
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
 
-        pdc.set(filledWithKey, PersistentDataType.STRING, filledWith);
+        pdc.set(filledWithKey, PersistentDataType.STRING, Base64.getEncoder().encodeToString(ItemStack.serializeItemsAsBytes(filledItems)));
         itemStack.setItemMeta(meta);
     }
 
@@ -213,17 +184,6 @@ public class ItemSystem {
     }
 
     public static void updateLoreWithStat(ItemStack itemStack, ItemStat itemStat, double value) {
-        ItemMeta meta = itemStack.getItemMeta();
-        ArrayList<String> lore = new ArrayList<>(meta.hasLore() ? meta.getLore() : new ArrayList<>()){{
-            add(makeItemStatString(itemStat, value));
-        }};
-
-        meta.setLore(lore);
-        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-        itemStack.setItemMeta(meta);
-    }
-
-    public static void updateLoreWithStat(ItemStack itemStack, ItemStat itemStat, int value) {
         ItemMeta meta = itemStack.getItemMeta();
         ArrayList<String> lore = new ArrayList<>(meta.hasLore() ? meta.getLore() : new ArrayList<>()){{
             add(makeItemStatString(itemStat, value));
@@ -434,11 +394,11 @@ public class ItemSystem {
         if (hasStat(itemStack, itemStat)) {
             PersistentDataContainer pdc = itemStack.getItemMeta().getPersistentDataContainer();
             String statString = pdc.get(itemStatsKey, PersistentDataType.STRING);
-            String[] statSplits = statString.split("/"); // stats on the key are stored as (stat)-##/(stat)-## etc. so each split is its own stat and value
+            String[] statSplits = statString.split("/"); // stats on the key are stored as (stat):##/(stat):## etc. so each split is its own stat and value
 
             for (String statSplit : statSplits) {
                 if (statSplit.contains(itemStat.toString())) { // if that split is the one for the stat
-                    return Double.parseDouble(statSplit.split("-")[1]);
+                    return Double.parseDouble(statSplit.split(":")[1]);
                 }
             }
         }
@@ -479,7 +439,7 @@ public class ItemSystem {
 
             if (pdc.has(itemStatsKey, PersistentDataType.STRING)) {
                 for (String string : pdc.get(itemStatsKey, PersistentDataType.STRING).split("/")) {
-                    String statName = string.split("-")[0];
+                    String statName = string.split(":")[0];
 
                     if (statName.equals(itemStat.toString())) {
                         return true;
