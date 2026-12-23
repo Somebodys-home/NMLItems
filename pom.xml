@@ -106,5 +106,11 @@
             <version>36032b87c7</version>
             <scope>provided</scope>
         </dependency>
+        <dependency>
+            <groupId>com.github.Somebodys-home</groupId>
+            <artifactId>NMLEffects</artifactId>
+            <version>477e6cfee8</version>
+            <scope>provided</scope>
+        </dependency>
     </dependencies>
 </project>

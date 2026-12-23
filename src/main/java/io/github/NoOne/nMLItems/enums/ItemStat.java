@@ -39,7 +39,9 @@ public enum ItemStat {
     ACRE,
 
     // misc stats
-    SPEED;
+    SPEED,
+    ENERGY,
+    MAX_ENERGY;
 
     @Override
     public String toString() {
@@ -73,21 +75,24 @@ public enum ItemStat {
             case YIELD -> "Yield";
             case ACRE -> "Acre";
             case SPEED -> "Speed";
+            case ENERGY -> "Energy";
+            case MAX_ENERGY -> "Max. Energy";
         };
     }
 
     public String toChatColor() {
         return switch (this) {
-            case EVASION, RADIANT_DAMAGE, PURE_DAMAGE, RADIANT_RESIST, GUARD, SPEED -> "§f";
-            case DEFENSE, HARVEST, YIELD, ACRE -> "§a";
-            case PHYSICAL_DAMAGE, PHYSICAL_RESIST -> "§4";
-            case FIRE_DAMAGE, FIRE_RESIST, HEALTH, MAX_HEALTH -> "§c";
-            case COLD_DAMAGE, COLD_RESIST -> "§b";
-            case EARTH_DAMAGE, EARTH_RESIST -> "§2";
-            case LIGHTNING_DAMAGE, LIGHTNING_RESIST -> "§e";
-            case AIR_DAMAGE, AIR_RESIST -> "§7";
-            case NECROTIC_DAMAGE, NECROTIC_RESIST -> "§5";
-            case OVERHEALTH, CRIT_CHANCE, CRIT_DAMAGE -> "§9";
+            case EVASION, RADIANT_DAMAGE, PURE_DAMAGE, RADIANT_RESIST, GUARD, SPEED -> "§f"; // white
+            case DEFENSE, HARVEST, YIELD, ACRE -> "§a"; // green
+            case PHYSICAL_DAMAGE, PHYSICAL_RESIST -> "§4"; // dark red
+            case FIRE_DAMAGE, FIRE_RESIST, HEALTH, MAX_HEALTH -> "§c"; // red
+            case COLD_DAMAGE, COLD_RESIST -> "§b"; // aqua
+            case EARTH_DAMAGE, EARTH_RESIST -> "§2"; // green
+            case LIGHTNING_DAMAGE, LIGHTNING_RESIST -> "§e"; // yellow
+            case AIR_DAMAGE, AIR_RESIST -> "§7"; // gray
+            case NECROTIC_DAMAGE, NECROTIC_RESIST -> "§5"; // dark purple
+            case OVERHEALTH, CRIT_CHANCE, CRIT_DAMAGE -> "§9"; // blue
+            case ENERGY, MAX_ENERGY -> "§6"; // gold
         };
     }
 
@@ -111,6 +116,7 @@ public enum ItemStat {
             case ACRE -> "⚂";
             case HARVEST -> "\uD83E\uDEB4";
             case HEALTH, MAX_HEALTH -> "❤";
+            case ENERGY, MAX_ENERGY -> "⚡";
         };
     }
 
@@ -145,6 +151,8 @@ public enum ItemStat {
             case ACRE -> PlayerStat.ACRE;
             case SPEED -> PlayerStat.SPEED;
             case HEALTH -> PlayerStat.HEALTH;
+            case ENERGY -> PlayerStat.CURRENT_ENERGY;
+            case MAX_ENERGY -> PlayerStat.MAX_ENERGY;
         };
     }
 

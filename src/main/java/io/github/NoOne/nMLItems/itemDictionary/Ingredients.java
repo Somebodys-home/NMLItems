@@ -32,7 +32,7 @@ public class Ingredients {
 
         setIngredientKeys(flour, IngredientType.FLOUR, level, stars);
         ItemSystem.setStats(flour, itemStats);
-        ItemSystem.updateMaterialItemLoreWithStats(flour);
+        //ItemSystem.updateLoreWithEffects(flour, );
         return flour;
     }
 
@@ -58,8 +58,7 @@ public class Ingredients {
         }
 
         level /= itemsUsed.size();
-        stars /= itemsUsed.size();
-        stars = Math.round(stars * 2) / 2.0; // 1 - 5 stars, rounding up to the nearest half number
+        stars = ItemSystem.roundStars(stars / itemsUsed.size()); // 1 - 5 stars, rounding up to the nearest half number
 
         ItemStack pieCrust = ItemCreator.createItem(
                 Material.MUSHROOM_STEW,
@@ -70,7 +69,7 @@ public class Ingredients {
 
         setIngredientKeys(pieCrust, IngredientType.PIE_CRUST, level, stars);
         ItemSystem.setStats(pieCrust, itemStats);
-        ItemSystem.updateMaterialItemLoreWithStats(pieCrust);
+        //ItemSystem.updateLoreWithEffects(pieCrust, );
         pieCrust.setData(ITEM_MODEL, new NamespacedKey("nml", "pie_crust"));
         return pieCrust;
     }
@@ -89,7 +88,7 @@ public class Ingredients {
 
         setIngredientKeys(bakedPieCrust, IngredientType.BAKED_PIE_CRUST, level, stars);
         ItemSystem.setStats(bakedPieCrust, ItemSystem.getAllStats(pieCrust));
-        ItemSystem.updateMaterialItemLoreWithStats(bakedPieCrust);
+        //ItemSystem.updateLoreWithEffects(bakedPieCrust, );
         bakedPieCrust.setData(ITEM_MODEL, new NamespacedKey("nml", "baked_pie_crust"));
         bakedPieCrust.setData(MAX_STACK_SIZE, 1);
         return bakedPieCrust;
@@ -142,7 +141,7 @@ public class Ingredients {
         ItemStack filledPieCrust = ItemCreator.createItem(Material.BOWL, bakedPieCrust.getAmount(), MatrixColorAPI.process("<SOLID:#DB9015>Filled Pie Crust"), lore);
 
         ItemSystem.setStats(filledPieCrust, itemStats);
-        ItemSystem.updateMaterialItemLoreWithStats(filledPieCrust);
+        //ItemSystem.updateLoreWithEffects(filledPieCrust, );
         ItemSystem.setFilledWithItems(filledPieCrust, filledItems);
         setIngredientKeys(filledPieCrust, IngredientType.FILLED_PIE_CRUST, level, stars);
         filledPieCrust.setData(ITEM_MODEL, new NamespacedKey("nml", "baked_pie_crust"));
@@ -157,7 +156,7 @@ public class Ingredients {
 
         setIngredientKeys(sugar, IngredientType.SUGAR, level, stars);
         ItemSystem.setStats(sugar, ItemSystem.getAllStats(sugarCane));
-        ItemSystem.updateMaterialItemLoreWithStats(sugar);
+        //ItemSystem.updateLoreWithEffects(sugar, );
         return sugar;
     }
 

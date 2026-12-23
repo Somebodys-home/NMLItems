@@ -29,6 +29,7 @@ io\github\NoOne\nMLItems\commands\GenerateHoeCommand.class
 io\github\NoOne\nMLItems\commands\GenerateOffhandCommand$2.class
 io\github\NoOne\nMLItems\itemDictionary\Armor$3.class
 io\github\NoOne\nMLItems\itemDictionary\NameGenerator$1.class
+io\github\NoOne\nMLItems\itemDictionary\Food$1.class
 io\github\NoOne\nMLItems\commands\GenerateIngredientCommand$1.class
 io\github\NoOne\nMLItems\itemDictionary\Miscellaneous.class
 io\github\NoOne\nMLItems\itemDictionary\Weapons$2.class
@@ -38,7 +39,6 @@ io\github\NoOne\nMLItems\itemDictionary\NameGenerator$4.class
 io\github\NoOne\nMLItems\itemDictionary\Hoes$1.class
 io\github\NoOne\nMLItems\itemDictionary\Weapons$1.class
 io\github\NoOne\nMLItems\itemDictionary\Armor$1.class
-io\github\NoOne\nMLItems\itemDictionary\Crops$3.class
 io\github\NoOne\nMLItems\itemDictionary\NameGenerator$2.class
 io\github\NoOne\nMLItems\commands\GenerateFoodCommand.class
 io\github\NoOne\nMLItems\itemDictionary\Weapons.class
@@ -55,7 +55,6 @@ io\github\NoOne\nMLItems\commands\GenerateArmorCommand$1.class
 io\github\NoOne\nMLItems\itemDictionary\Crops.class
 io\github\NoOne\nMLItems\commands\GenerateItemCommand.class
 io\github\NoOne\nMLItems\itemDictionary\Hoes$2.class
-io\github\NoOne\nMLItems\itemDictionary\Crops$2.class
 io\github\NoOne\nMLItems\itemDictionary\Armor$2.class
 io\github\NoOne\nMLItems\commands\GenerateIngredientCommand.class
 io\github\NoOne\nMLItems\enums\ItemType.class

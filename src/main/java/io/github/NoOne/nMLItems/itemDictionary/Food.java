@@ -1,19 +1,25 @@
 package io.github.NoOne.nMLItems.itemDictionary;
 
+import io.github.NoOne.nMLEffects.CustomEffect;
 import io.github.NoOne.nMLItems.ItemCreator;
 import io.github.NoOne.nMLItems.ItemSystem;
 import io.github.NoOne.nMLItems.enums.FoodType;
 import io.github.NoOne.nMLItems.enums.ItemStat;
 import io.github.NoOne.nMLItems.enums.ItemType;
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.FoodProperties;
+import io.papermc.paper.datacomponent.item.PotionContents;
+import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import net.matrixcreations.libraries.MatrixColorAPI;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.potion.PotionType;
 
 import java.util.*;
 
+import static io.github.NoOne.nMLItems.enums.FoodType.JADE_FLOWER_TEA;
 import static io.github.NoOne.nMLItems.enums.FoodType.RHUBARB_PIE;
 import static io.papermc.paper.datacomponent.DataComponentTypes.*;
 
@@ -21,30 +27,20 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.*;
 public class Food {
     private static FoodProperties foodProperties = FoodProperties.food().canAlwaysEat(true).nutrition(0).saturation(0).build();
 
-    public static ItemStack rhubarbPie(ItemStack filledPieCrust, int level, double stars, int amount) {
-        HashMap<ItemStat, Double> itemStats = new HashMap<>();
-        HashMap<ItemStat, Double> filledPieCrustStats = ItemSystem.getAllStats(filledPieCrust);
+    public static ItemStack rhubarbPie(ItemStack filledPieCrust, int amount) {
+        HashMap<ItemStat, Double> itemStats = ItemSystem.getAllStats(filledPieCrust);
+        List<ItemStack> items = List.of(Ingredients.getAllItemsInPieCrust(filledPieCrust));
+        ArrayList<CustomEffect> customEffects = new ArrayList<>();
+        int level = getAverageLevel(items);
+        double stars = getAverageStars(items);
 
-        // gets all the stats from every item that are in the filled pie crust
-        for (ItemStack itemStack : Ingredients.getAllItemsInPieCrust(filledPieCrust)) {
-            HashMap<ItemStat, Double> itemStat = ItemSystem.getAllStats(itemStack);
-
-            for (Map.Entry<ItemStat, Double> entry : itemStat.entrySet()) {
-                if (itemStats.containsKey(entry.getKey())) {
-                    itemStats.put(entry.getKey(), itemStats.get(entry.getKey()) + entry.getValue());
-                } else {
-                    itemStats.put(entry.getKey(), entry.getValue());
-                }
-            }
+        // merges all the stats of all the items that are in the filled pie crust into the general map
+        for (ItemStack itemStack : items) {
+            ItemSystem.getAllStats(itemStack).forEach((key, value) -> itemStats.merge(key, value, Double::sum));
         }
 
-        // combines all of the stats of the filled pie crust and the combined stats of all the items in the crust
-        for (Map.Entry<ItemStat, Double> entry : filledPieCrustStats.entrySet()) {
-            if (itemStats.containsKey(entry.getKey())) {
-                itemStats.put(entry.getKey(), itemStats.get(entry.getKey()) + entry.getValue());
-            } else {
-                itemStats.put(entry.getKey(), entry.getValue());
-            }
+        for (Map.Entry<ItemStat, Double> entry : itemStats.entrySet()) {
+
         }
 
         ItemStack rhubarbPie = ItemCreator.createItem(
@@ -52,7 +48,7 @@ public class Food {
                 amount,
                 MatrixColorAPI.process(RHUBARB_PIE.toColor() + "Rhubarb Pie"),
                 List.of(
-                        "§8Lv. " + level + " Dish",
+                        dishLine(level),
                         "",
                         "§7§oThe gap moe of baked food;",
                         "§7§oonce prickly, now made sweet.",
@@ -61,14 +57,36 @@ public class Food {
                 )
         );
 
-        setFoodKeys(rhubarbPie, RHUBARB_PIE, level, stars);
-        ItemSystem.setStats(rhubarbPie, itemStats);
-        updateFoodLoreWithStats(rhubarbPie);
-        addServingsToLore(rhubarbPie, RHUBARB_PIE);
+        //setFoodStuff(rhubarbPie, RHUBARB_PIE, level, stars, itemStats);
         rhubarbPie.setData(ITEM_MODEL, new NamespacedKey("nml", "rhubarb_pie"));
-        rhubarbPie.setData(MAX_STACK_SIZE, 1);
-        rhubarbPie.setData(FOOD, foodProperties);
         return rhubarbPie;
+    }
+
+    public static ItemStack jadeFlowerTea(List<ItemStack> ingredients, int amount) {
+        int level = getAverageLevel(ingredients);
+        double stars = getAverageStars(ingredients);
+        ItemStack jadeFlowerTea = ItemCreator.createItem(
+                Material.POTION,
+                amount,
+                MatrixColorAPI.process(JADE_FLOWER_TEA.toColor() + "Jade Flower Tea"),
+                List.of(
+                        dishLine(level),
+                        "",
+                        "§7§o(Description tbd)",
+                        "",
+                        ItemSystem.makeStarLine(stars)
+                )
+        );
+        HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
+            for (ItemStack ingredient : ingredients) {
+                ItemSystem.getAllStats(ingredient).forEach((key, value) -> merge(key, value, Double::sum));
+            }
+        }};
+
+        //setFoodStuff(jadeFlowerTea, JADE_FLOWER_TEA, level, stars, itemStats);
+        jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, PotionContents.potionContents().potion(PotionType.LUCK));
+        jadeFlowerTea.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(DataComponentTypes.POTION_CONTENTS));
+        return jadeFlowerTea;
     }
 
     public static String formatTime(int totalSeconds) {
@@ -85,12 +103,17 @@ public class Food {
         }
     }
 
-    private static void setFoodKeys(ItemStack itemStack, FoodType foodType, int level, double stars) {
-        ItemSystem.setItemType(itemStack, ItemType.FOOD);
-        ItemSystem.setLevel(itemStack, level);
-        ItemSystem.setStars(itemStack, stars);
-        ItemSystem.setServings(itemStack, foodType.getServings());
-        ItemSystem.setFoodType(itemStack, foodType);
+    private static void setFoodStuff(ItemStack food, FoodType foodType, int level, double stars, List<CustomEffect> customEffects) {
+        ItemSystem.setItemType(food, ItemType.FOOD);
+        ItemSystem.setLevel(food, level);
+        ItemSystem.setStars(food, stars);
+        ItemSystem.setServings(food, foodType.getServings());
+        ItemSystem.setFoodType(food, foodType);
+        ItemSystem.setEffects(food, customEffects);
+        updateFoodLoreWithStats(food);
+        addServingsToLore(food, foodType);
+        food.setData(MAX_STACK_SIZE, 1);
+        food.setData(FOOD, foodProperties);
     }
 
     private static void updateFoodLoreWithStats(ItemStack itemStack) {
@@ -134,5 +157,31 @@ public class Food {
         lore.addAll(List.of(servingsString, "", starString));
         meta.setLore(lore);
         itemStack.setItemMeta(meta);
+    }
+
+    private static String dishLine(int level) {
+        return "§8Lv. " + level + " Dish";
+    }
+
+    // returns the average level of every item in the list
+    private static int getAverageLevel(List<ItemStack> items) {
+        int level = 0;
+
+        for (ItemStack itemStack : items) {
+            level += ItemSystem.getLevel(itemStack);
+        }
+
+        return level / items.size();
+    }
+
+    // returns the average stars of every item in the list
+    private static double getAverageStars(List<ItemStack> items) {
+        double stars = 0;
+
+        for (ItemStack itemStack : items) {
+            stars += ItemSystem.getStars(itemStack);
+        }
+
+        return ItemSystem.roundStars(stars / items.size());
     }
 }

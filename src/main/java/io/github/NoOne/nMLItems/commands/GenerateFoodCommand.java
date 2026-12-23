@@ -1,6 +1,7 @@
 package io.github.NoOne.nMLItems.commands;
 
 import io.github.NoOne.nMLCommands.CompletionFormatter;
+import io.github.NoOne.nMLItems.enums.FoodType;
 import io.github.NoOne.nMLItems.itemDictionary.Crops;
 import io.github.NoOne.nMLItems.itemDictionary.Food;
 import io.github.NoOne.nMLItems.itemDictionary.Ingredients;
@@ -45,9 +46,21 @@ public class GenerateFoodCommand implements CommandExecutor, TabCompleter, Compl
                             ),
                             bakedPieCrust
                     );
-                    ItemStack rhubarbPie = Food.rhubarbPie(filledPieCrust, level, stars, amount);
+                    ItemStack rhubarbPie = Food.rhubarbPie(filledPieCrust, amount);
 
                     player.getInventory().addItem(rhubarbPie);
+                }
+                case "jade_flower_tea" -> {
+                    ItemStack jadeFlowerTea = Food.jadeFlowerTea(
+                            List.of(
+                                    Ingredients.bottleOfWater(level, stars, 1),
+                                    Crops.jadeFlower(level, stars, 1),
+                                    Crops.jadeFlower(level, stars, 1),
+                                    Crops.jadeFlower(level, stars, 1)
+                            ), amount
+                    );
+
+                    player.getInventory().addItem(jadeFlowerTea);
                 }
             }
         }
@@ -59,7 +72,11 @@ public class GenerateFoodCommand implements CommandExecutor, TabCompleter, Compl
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         ArrayList<String> completions = new ArrayList<>(){{
             switch (args.length) {
-                case 1 -> addAll(List.of("rhubarb_pie"));
+                case 1 -> {
+                    for (FoodType foodType : FoodType.values()) {
+                        add(foodType.toString().toLowerCase().replace(" ", "_"));
+                    }
+                }
                 case 2 -> add("<level>");
                 case 3 -> add("<stars>");
                 case 4 -> add("<amount>");

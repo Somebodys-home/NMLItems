@@ -8,6 +8,7 @@ depend:
   - NMLPlayerStats
   - NMLSkills
   - NMLDamages
+  - NMLEffects
 commands:
   generateArmor:
     description: Generates a random piece of armor

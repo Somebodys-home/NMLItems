@@ -1,5 +1,6 @@
 package io.github.NoOne.nMLItems;
 
+import io.github.NoOne.nMLEffects.CustomEffect;
 import io.github.NoOne.nMLItems.enums.*;
 import io.github.NoOne.nMLPlayerStats.statSystem.PlayerStat;
 import io.github.NoOne.nMLSkills.SaveSkillsManager;
@@ -23,7 +24,7 @@ public class ItemSystem {
     private static NMLItems nmlItems = NMLItems.getInstance();
     private static SaveSkillsManager saveSkillsManager = nmlItems.getSaveSkillsManager();
     private static NamespacedKey itemTypeKey = new NamespacedKey(nmlItems, "item_type"); // item types stored as (type)/(type)/...
-    private static NamespacedKey itemStatsKey = new NamespacedKey(nmlItems, "item_stats"); // stats stored as (stat)-##/(stat)-##/...
+    private static NamespacedKey itemStatsKey = new NamespacedKey(nmlItems, "item_stats"); // stats stored as (stat):##/(stat):##/...
     private static NamespacedKey originalNameKey = new NamespacedKey(nmlItems, "original_name");
     private static NamespacedKey usableKey = new NamespacedKey(nmlItems, "usable");
     private static NamespacedKey rarityKey = new NamespacedKey(nmlItems, "rarity");
@@ -36,6 +37,7 @@ public class ItemSystem {
     private static NamespacedKey filledWithKey = new NamespacedKey(nmlItems, "filled_with");
     private static NamespacedKey servingsKey = new NamespacedKey(nmlItems, "servings");
     private static NamespacedKey foodTypeKey = new NamespacedKey(nmlItems, "food_type");
+    private static NamespacedKey effectsKey = new NamespacedKey(nmlItems, "effects"); // effects stored as (stat):##-(seconds)/...
 
     public static void setStat(ItemStack itemStack, ItemStat itemStat, double amount) {
         if (!hasStat(itemStack, itemStat)) {
@@ -72,7 +74,6 @@ public class ItemSystem {
 
             } else {
                 String typeString = pdc.get(itemTypeKey, PersistentDataType.STRING) + "/" + itemType.toString();
-
                 pdc.remove(itemTypeKey);
                 pdc.set(itemTypeKey, PersistentDataType.STRING, typeString);
             }
@@ -84,6 +85,32 @@ public class ItemSystem {
     public static void setItemTypes(ItemStack itemStack, List<ItemType> itemTypes) {
         for (ItemType itemType : itemTypes) {
             setItemType(itemStack, itemType);
+        }
+    }
+
+    public static void setEffect(ItemStack itemStack, CustomEffect customEffect) {
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        PersistentDataContainer pdc = itemMeta.getPersistentDataContainer();
+        String customEffectString = customEffect.toKeyString();
+
+        if (pdc.has(effectsKey, PersistentDataType.STRING)) { // if the pdc does have the string...
+            String effectString = pdc.get(effectsKey, PersistentDataType.STRING);
+
+            if (!effectString.contains(customEffectString)) { // ...but not that effect, then addon to that string
+                effectString += "/" + customEffectString;
+                pdc.remove(effectsKey);
+                pdc.set(effectsKey, PersistentDataType.STRING, effectString);
+            }
+        } else {
+            pdc.set(effectsKey, PersistentDataType.STRING, customEffectString);
+        }
+
+        itemStack.setItemMeta(itemMeta);
+    }
+
+    public static void setEffects(ItemStack itemStack, List<CustomEffect> customEffects) {
+        for (CustomEffect customEffect : customEffects) {
+            setEffect(itemStack, customEffect);
         }
     }
 
@@ -200,27 +227,30 @@ public class ItemSystem {
         }
     }
 
-    // updates the lore with the items stats while respecting its final line
-    // (which will be its material stars)
-    public static void updateMaterialItemLoreWithStats(ItemStack itemStack) {
+    // updates the lore with the items effects while respecting its final line (which will be its material stars)
+    public static void updateLoreWithEffects(ItemStack itemStack, boolean respectStarLine) {
         ItemMeta meta = itemStack.getItemMeta();
         ArrayList<String> lore = new ArrayList<>(meta.getLore());
-        String starString = lore.getLast();
-        LinkedHashMap<ItemStat, Double> sortedStats = sortStats(getAllStats(itemStack));
+        ArrayList<CustomEffect> customEffects = ItemSystem.getAllEffects(itemStack);
 
-        lore.removeLast();
+        if (respectStarLine) {
+            String starString = lore.getLast();
 
-        for (Map.Entry<ItemStat, Double> entry : sortedStats.entrySet()) {
-            double value = entry.getValue();
+            lore.removeLast();
 
-            if (value == (int) value) {
-                lore.add(makeItemStatString(entry.getKey(), (int) value));
-            } else {
-                lore.add(makeItemStatString(entry.getKey(), entry.getValue()));
+            for (CustomEffect customEffect : customEffects) {
+                lore.add(customEffect.toString());
             }
+
+            lore.addAll(List.of("", starString));
+        } else {
+            for (CustomEffect customEffect : customEffects) {
+                lore.add(customEffect.toString());
+            }
+
+            lore.add("");
         }
 
-        lore.addAll(List.of("", starString));
         meta.setLore(lore);
         itemStack.setItemMeta(meta);
     }
@@ -316,22 +346,24 @@ public class ItemSystem {
         return null;
     }
 
-    public static String makeItemStatString(ItemStat itemStat, int value) {
-        return switch (itemStat) {
-            case CRIT_CHANCE, CRIT_DAMAGE -> itemStat.toChatColor() + "+ " + value + "% " + itemStat + " " + itemStat.toEmoji();
-            default ->  itemStat.toChatColor() + "+ " + value + " " + itemStat + " " + itemStat.toEmoji();
-        };
-    }
-
     public static String makeItemStatString(ItemStat itemStat, double value) {
+        String valueString = "" + Math.abs(value);
+        String sign = "+ ";
+
         if (value == (int) value) {
-            return makeItemStatString(itemStat, (int) value);
-        } else {
-            return switch (itemStat) {
-                case CRIT_CHANCE, CRIT_DAMAGE -> itemStat.toChatColor() + "+ " + value + "% " + itemStat + " " + itemStat.toEmoji();
-                default ->  itemStat.toChatColor() + "+ " + value + " " + itemStat + " " + itemStat.toEmoji();
-            };
+            valueString = "" + Math.abs((int) value);
         }
+
+        if (value == 0) {
+            sign = " ";
+        } else if (value <= 0) {
+            sign = "- ";
+        }
+
+        return switch (itemStat) {
+            case CRIT_CHANCE, CRIT_DAMAGE -> itemStat.toChatColor() + sign + valueString + "% " + itemStat + " " + itemStat.toEmoji();
+            default ->  itemStat.toChatColor() + sign + valueString + " " + itemStat + " " + itemStat.toEmoji();
+        };
     }
 
     public static String makeStarLine(double stars) {
@@ -431,6 +463,11 @@ public class ItemSystem {
 
     public static double roundNumber(double value) {
         return new BigDecimal(value).setScale(2, RoundingMode.HALF_UP).doubleValue();
+    }
+
+    // rounds values to the nearest .5, for stars obviously
+    public static double roundStars(double value) {
+        return Math.round(value * 2) / 2.0;
     }
 
     public static boolean hasStat(ItemStack itemStack, ItemStat itemStat) {
@@ -538,20 +575,48 @@ public class ItemSystem {
         return itemStack.getItemMeta().getPersistentDataContainer().has(filledWithKey);
     }
 
+    public static ArrayList<CustomEffect> getAllEffects(ItemStack itemStack) {
+        ArrayList<CustomEffect> effects = new ArrayList<>();
+
+        if (itemStack != null && itemStack.hasItemMeta()) {
+            PersistentDataContainer pdc = itemStack.getItemMeta().getPersistentDataContainer();
+
+            if (pdc.has(effectsKey, PersistentDataType.STRING)) {
+                String effectsString = pdc.get(effectsKey, PersistentDataType.STRING);
+
+                for (String effect : effectsString.split("/")) {
+                    String[] splits = effect.split("[:#]");
+
+                    effects.add(new CustomEffect(PlayerStat.fromString(splits[0]), Double.parseDouble(splits[1]), Integer.parseInt(splits[2])));
+                }
+            }
+        }
+
+        return effects;
+    }
+
+    public static ArrayList<ItemType> getAllItemTypes(ItemStack itemStack) {
+        ArrayList<ItemType> itemTypes = new ArrayList<>();
+
+        if (itemStack != null && itemStack.hasItemMeta()) {
+            PersistentDataContainer pdc = itemStack.getItemMeta().getPersistentDataContainer();
+
+            if (pdc.has(itemTypeKey)) {
+                for (String string : pdc.get(itemTypeKey, PersistentDataType.STRING).split("/")) {
+                    itemTypes.add(ItemType.fromString(string));
+                }
+            }
+        }
+
+        return itemTypes;
+    }
+
     public static HashMap<ItemStat, Double> getAllStats(ItemStack itemStack) {
         return new HashMap<>(){{
             for (ItemStat itemStat : ItemStat.values()) {
                 if (hasStat(itemStack, itemStat)) {
                     put(itemStat, getStatValue(itemStack, itemStat));
                 }
-            }
-        }};
-    }
-
-    public static HashMap<PlayerStat, Double> convertItemStatsToPlayerStats(ItemStack itemStack) {
-        return new HashMap<>(){{
-            for (Entry<ItemStat, Double> statEntry : getAllStats(itemStack).entrySet()) {
-                put(statEntry.getKey().toPlayerStat(), statEntry.getValue());
             }
         }};
     }
@@ -568,6 +633,14 @@ public class ItemSystem {
         }
 
         return damageStats;
+    }
+
+    public static HashMap<PlayerStat, Double> convertItemStatsToPlayerStats(ItemStack itemStack) {
+        return new HashMap<>(){{
+            for (Entry<ItemStat, Double> statEntry : getAllStats(itemStack).entrySet()) {
+                put(statEntry.getKey().toPlayerStat(), statEntry.getValue());
+            }
+        }};
     }
 
     public static HashMap<ItemStat, Double> multiplyAllDamageStats(ItemStack itemStack, double multiplier) {
@@ -592,22 +665,6 @@ public class ItemSystem {
         }
 
         return sortedStats;
-    }
-
-    public static ArrayList<ItemType> getAllItemTypes(ItemStack itemStack) {
-        ArrayList<ItemType> itemTypes = new ArrayList<>();
-
-        if (itemStack != null && itemStack.hasItemMeta()) {
-            PersistentDataContainer pdc = itemStack.getItemMeta().getPersistentDataContainer();
-
-            if (pdc.has(itemTypeKey)) {
-                for (String string : pdc.get(itemTypeKey, PersistentDataType.STRING).split("/")) {
-                    itemTypes.add(ItemType.fromString(string));
-                }
-            }
-        }
-
-        return itemTypes;
     }
 
     public static ItemRarity getItemRarity(ItemStack itemStack) {
