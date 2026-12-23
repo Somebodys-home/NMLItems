@@ -64,8 +64,8 @@ public class Crops {
                 makeDefaultLore(level, stars)
         );
         List<CustomEffect> customEffects = List.of(
-                //new CustomEffect(PlayerStat.CURRENT_ENERGY, ItemSystem.roundNumber(10 + (20 * (level - 1)) / 99.0), 180), // energy 10-30
-                //new CustomEffect(PlayerStat.MAX_ENERGY, ItemSystem.roundNumber(10 + (20 * (level - 1)) / 99.0), 180),
+                new CustomEffect(PlayerStat.CURRENT_ENERGY, ItemSystem.roundNumber(10 + (20 * (level - 1)) / 99.0), 10), // energy 10-30
+                new CustomEffect(PlayerStat.MAX_ENERGY, ItemSystem.roundNumber(10 + (20 * (level - 1)) / 99.0), 180),
                 new CustomEffect(PlayerStat.CRIT_DAMAGE, -5, 180)
         );
 

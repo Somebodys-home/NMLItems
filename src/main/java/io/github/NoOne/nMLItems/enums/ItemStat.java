@@ -23,6 +23,7 @@ public enum ItemStat {
     HEALTH,
     MAX_HEALTH,
     OVERHEALTH,
+    MAX_OVERHEALTH,
     GUARD,
     PHYSICAL_RESIST,
     FIRE_RESIST,
@@ -60,6 +61,7 @@ public enum ItemStat {
             case HEALTH -> "Health";
             case MAX_HEALTH ->  "Max. Health";
             case OVERHEALTH -> "Overhealth";
+            case MAX_OVERHEALTH ->  "Max. Overhealth";
             case GUARD -> "Guard";
             case PHYSICAL_RESIST -> "Phys. Resist";
             case FIRE_RESIST -> "Fire Resist";
@@ -91,7 +93,7 @@ public enum ItemStat {
             case LIGHTNING_DAMAGE, LIGHTNING_RESIST -> "§e"; // yellow
             case AIR_DAMAGE, AIR_RESIST -> "§7"; // gray
             case NECROTIC_DAMAGE, NECROTIC_RESIST -> "§5"; // dark purple
-            case OVERHEALTH, CRIT_CHANCE, CRIT_DAMAGE -> "§9"; // blue
+            case OVERHEALTH, MAX_OVERHEALTH, CRIT_CHANCE, CRIT_DAMAGE -> "§9"; // blue
             case ENERGY, MAX_ENERGY -> "§6"; // gold
         };
     }
@@ -109,7 +111,7 @@ public enum ItemStat {
             case PURE_DAMAGE -> "\uD83D\uDCA2";
             case DEFENSE -> "\uD83D\uDEE1";
             case GUARD -> "⛨";
-            case OVERHEALTH -> "\uD83D\uDC99";
+            case OVERHEALTH, MAX_OVERHEALTH -> "\uD83D\uDC99";
             case EVASION -> "\uD83D\uDCA8";
             case CRIT_CHANCE, CRIT_DAMAGE -> "☠";
             case YIELD -> "\uD83E\uDD55";
@@ -153,6 +155,7 @@ public enum ItemStat {
             case HEALTH -> PlayerStat.HEALTH;
             case ENERGY -> PlayerStat.CURRENT_ENERGY;
             case MAX_ENERGY -> PlayerStat.MAX_ENERGY;
+            case MAX_OVERHEALTH -> PlayerStat.MAX_OVERHEALTH;
         };
     }
 
