@@ -233,6 +233,7 @@ public class ItemSystem {
         ArrayList<String> lore = new ArrayList<>(meta.getLore());
         ArrayList<CustomEffect> customEffects = ItemSystem.getAllEffects(itemStack);
 
+        if (customEffects.isEmpty()) return;
         if (respectStarLine) {
             String starString = lore.getLast();
 

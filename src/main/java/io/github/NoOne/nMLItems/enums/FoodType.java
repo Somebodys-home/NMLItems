@@ -25,6 +25,10 @@ public enum FoodType {
         };
     }
 
+    public boolean isDrink() {
+        return this == JADE_FLOWER_TEA;
+    }
+
     public static FoodType fromString(String foodType) {
         return switch (foodType.toLowerCase().replace(" ", "_")) { // have to do this for its generate command
             case "rhubarb_pie" -> RHUBARB_PIE;
