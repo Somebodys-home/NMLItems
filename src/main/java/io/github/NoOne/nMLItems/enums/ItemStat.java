@@ -138,7 +138,7 @@ public enum ItemStat {
             case EVASION -> PlayerStat.EVASION;
             case DEFENSE -> PlayerStat.DEFENSE;
             case MAX_HEALTH -> PlayerStat.MAX_HEALTH;
-            case OVERHEALTH -> PlayerStat.MAX_OVERHEALTH;
+            case OVERHEALTH -> PlayerStat.OVERHEALTH;
             case GUARD -> PlayerStat.GUARD;
             case PHYSICAL_RESIST -> PlayerStat.PHYSICAL_RESIST;
             case FIRE_RESIST -> PlayerStat.FIRE_RESIST;

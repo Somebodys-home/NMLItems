@@ -5,7 +5,6 @@ import io.github.NoOne.nMLItems.ItemCreator;
 import io.github.NoOne.nMLItems.ItemSystem;
 import io.github.NoOne.nMLItems.enums.CropType;
 import io.github.NoOne.nMLItems.enums.IngredientType;
-import io.github.NoOne.nMLItems.enums.ItemStat;
 import io.github.NoOne.nMLItems.enums.SeedType;
 import io.github.NoOne.nMLPlayerStats.statSystem.PlayerStat;
 import net.matrixcreations.libraries.MatrixColorAPI;
@@ -13,10 +12,8 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.HashMap;
 import java.util.List;
 
-import static io.github.NoOne.nMLItems.enums.ItemStat.PHYSICAL_DAMAGE;
 import static io.github.NoOne.nMLItems.enums.ItemType.*;
 import static io.papermc.paper.datacomponent.DataComponentTypes.ITEM_MODEL;
 
@@ -57,6 +54,7 @@ public class Crops {
     }
 
     public static ItemStack jadeFlower(int level, double stars, int amount) {
+        double maxEnergyChange = ItemSystem.roundNumber(10 + (20 * (level - 1)) / 99.0); // energy 10-30
         ItemStack jadeFlower = ItemCreator.createItem(
                 Material.AZURE_BLUET,
                 amount,
@@ -64,8 +62,8 @@ public class Crops {
                 makeDefaultLore(level, stars)
         );
         List<CustomEffect> customEffects = List.of(
-                new CustomEffect(PlayerStat.CURRENT_ENERGY, ItemSystem.roundNumber(10 + (20 * (level - 1)) / 99.0), 10), // energy 10-30
-                new CustomEffect(PlayerStat.MAX_ENERGY, ItemSystem.roundNumber(10 + (20 * (level - 1)) / 99.0), 180),
+                new CustomEffect(PlayerStat.CURRENT_ENERGY, maxEnergyChange / 3, 10), // 1/3 of whatever max energy is
+                new CustomEffect(PlayerStat.MAX_ENERGY, maxEnergyChange, 180),
                 new CustomEffect(PlayerStat.CRIT_DAMAGE, -5, 180)
         );
 
@@ -86,15 +84,12 @@ public class Crops {
                         ItemSystem.makeStarLine(stars)
                 )
         );
+        List<CustomEffect> customEffects = List.of(
+               new CustomEffect(PlayerStat.PHYSICAL_DAMAGE, ItemSystem.roundNumber((int) Math.round(level * 1.25)), 300)
+        );
 
-        HashMap<ItemStat, Double> itemStats = new HashMap<>(){{
-            put(PHYSICAL_DAMAGE, ItemSystem.roundNumber((int) Math.round(level * 1.25)));
-        }};
-
-        //setCropStuff(rhubarb, CropType.RHUBARB, level, stars);
+        setCropStuff(rhubarb, CropType.RHUBARB, level, stars, customEffects);
         setIngredientKeys(rhubarb, IngredientType.RHUBARB);
-        ItemSystem.setStats(rhubarb, itemStats);
-        //ItemSystem.updateLoreWithEffects(rhubarb, );
         rhubarb.setData(ITEM_MODEL, new NamespacedKey("nml", "rhubarb"));
 
         if (displayItem) {

@@ -422,6 +422,17 @@ public class ItemSystem {
         return 0;
     }
 
+    // returns the average level of every item in the list
+    public static int getAverageLevel(List<ItemStack> items) {
+        int level = 0;
+
+        for (ItemStack itemStack : items) {
+            level += ItemSystem.getLevel(itemStack);
+        }
+
+        return level / items.size();
+    }
+
     public static double getStatValue(ItemStack itemStack, ItemStat itemStat) {
         if (hasStat(itemStack, itemStat)) {
             PersistentDataContainer pdc = itemStack.getItemMeta().getPersistentDataContainer();
@@ -468,6 +479,17 @@ public class ItemSystem {
     // rounds values to the nearest .5, for stars obviously
     public static double roundStars(double value) {
         return Math.round(value * 2) / 2.0;
+    }
+
+    // returns the average stars of every item in the list
+    public static double getAverageStars(List<ItemStack> items) {
+        double stars = 0;
+
+        for (ItemStack itemStack : items) {
+            stars += ItemSystem.getStars(itemStack);
+        }
+
+        return ItemSystem.roundStars(stars / items.size());
     }
 
     public static boolean hasStat(ItemStack itemStack, ItemStat itemStat) {
@@ -609,6 +631,61 @@ public class ItemSystem {
         }
 
         return itemTypes;
+    }
+
+    // returns an arraylist of all the given effects, such that all duplicate stat effects have their totals added and their times averaged into one effect
+    public static ArrayList<CustomEffect> averageEffects(List<CustomEffect> customEffects) {
+        ArrayList<CustomEffect> averagedEffects = new ArrayList<>();
+        HashMap<PlayerStat, ArrayList<CustomEffect>> duplicates = new HashMap<>();
+
+        // all of this is for setting the duplicate effects that need to be averaged
+        for (CustomEffect effect : customEffects) {
+            PlayerStat playerStat = effect.getPlayerStat();
+            boolean itShouldGoOnTheDuplicateMap = false;
+
+            if (duplicates.containsKey(playerStat)) { // if the map of duplicates alr has the player stat then it goes on the map
+                itShouldGoOnTheDuplicateMap = true;
+            } else { // if it doesnt then check every other effect on the map to see if it has the same stat
+                int index = customEffects.indexOf(effect);
+
+                // would use a for loop here but the dupe clause is only for not triggering on the effect itself not for .equals() normally
+                for (int i = 0; i < customEffects.size(); i++) {
+                    if (i != index && customEffects.get(i).getPlayerStat() == effect.getPlayerStat()) {
+                        itShouldGoOnTheDuplicateMap = true;
+                        break;
+                    }
+                }
+            }
+
+            if (itShouldGoOnTheDuplicateMap) {
+                ArrayList<CustomEffect> existingEffects = duplicates.getOrDefault(playerStat, new ArrayList<>());
+
+                existingEffects.add(effect);
+                duplicates.put(playerStat, existingEffects);
+            } else {
+                averagedEffects.add(effect); // it's not a duplicate effect, it can just be added on the arraylist by itself
+            }
+        }
+
+        // averaging all the duplicate effects
+        for (Map.Entry<PlayerStat, ArrayList<CustomEffect>> entry : duplicates.entrySet()) {
+            PlayerStat playerStat = entry.getKey();
+            ArrayList<CustomEffect> existingEffects = entry.getValue();
+            int size = existingEffects.size();
+            double statTotal = 0;
+            int time = 0;
+
+            for (CustomEffect effect : existingEffects) {
+                statTotal += effect.getChange();
+                time += effect.getSeconds();
+            }
+
+            time /= size;
+            averagedEffects.add(new CustomEffect(playerStat, statTotal, time));
+        }
+
+        averagedEffects.sort(Comparator.comparingDouble(CustomEffect::getChange).reversed()); // sort the effects by value, highest first
+        return averagedEffects;
     }
 
     public static HashMap<ItemStat, Double> getAllStats(ItemStack itemStack) {

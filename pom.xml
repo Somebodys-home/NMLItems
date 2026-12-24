@@ -109,7 +109,7 @@
         <dependency>
             <groupId>com.github.Somebodys-home</groupId>
             <artifactId>NMLEffects</artifactId>
-            <version>477e6cfee8</version>
+            <version>4ce584b0a3</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
