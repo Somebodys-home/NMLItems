@@ -59,7 +59,11 @@ public class Crops {
                 Material.AZURE_BLUET,
                 amount,
                 makeName(CropType.JADE_FLOWER),
-                makeDefaultLore(level, stars)
+                List.of(
+                        "§8Lv. " + level + " Crop, Ingredient",
+                        "",
+                        ItemSystem.makeStarLine(stars)
+                )
         );
         List<CustomEffect> customEffects = List.of(
                 new CustomEffect(PlayerStat.CURRENT_ENERGY, maxEnergyChange / 3, 10), // 1/3 of whatever max energy is
@@ -68,6 +72,7 @@ public class Crops {
         );
 
         setCropStuff(jadeFlower, CropType.JADE_FLOWER, level, stars, customEffects);
+        setIngredientKeys(jadeFlower, IngredientType.JADE_FLOWER);
         return jadeFlower;
     }
 
