@@ -66,8 +66,8 @@ public class Crops {
                 )
         );
         List<CustomEffect> customEffects = List.of(
-                new CustomEffect(PlayerStat.CURRENT_ENERGY, maxEnergyChange / 3, 10), // 1/3 of whatever max energy is
                 new CustomEffect(PlayerStat.MAX_ENERGY, maxEnergyChange, 180),
+                new CustomEffect(PlayerStat.CURRENT_ENERGY, ItemSystem.roundNumber(maxEnergyChange / 2), 10), // 1/2 of whatever max energy is
                 new CustomEffect(PlayerStat.CRIT_DAMAGE, -5, 180)
         );
 

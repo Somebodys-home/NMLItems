@@ -680,6 +680,7 @@ public class ItemSystem {
                 time += effect.getSeconds();
             }
 
+            statTotal = ItemSystem.roundNumber(statTotal);
             time /= size;
             averagedEffects.add(new CustomEffect(playerStat, statTotal, time));
         }
