@@ -52,7 +52,7 @@ public class Food {
                 )
         );
 
-        setFoodStuff(rhubarbPie, RHUBARB_PIE, level, stars, customEffects);
+        setFoodStuff(rhubarbPie, RHUBARB_PIE, level, stars, 5, customEffects);
         rhubarbPie.setData(ITEM_MODEL, new NamespacedKey("nml", "rhubarb_pie"));
         return rhubarbPie;
     }
@@ -78,7 +78,7 @@ public class Food {
             }
         }});
 
-        setFoodStuff(jadeFlowerTea, JADE_FLOWER_TEA, level, stars, customEffects);
+        setFoodStuff(jadeFlowerTea, JADE_FLOWER_TEA, level, stars, 3, customEffects);
         jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, PotionContents.potionContents().potion(PotionType.LUCK));
         jadeFlowerTea.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(DataComponentTypes.POTION_CONTENTS));
         return jadeFlowerTea;
@@ -98,24 +98,24 @@ public class Food {
         }
     }
 
-    private static void setFoodStuff(ItemStack food, FoodType foodType, int level, double stars, List<CustomEffect> customEffects) {
+    private static void setFoodStuff(ItemStack food, FoodType foodType, int level, double stars, int servings, List<CustomEffect> customEffects) {
         ItemSystem.setItemType(food, ItemType.FOOD);
         ItemSystem.setLevel(food, level);
         ItemSystem.setStars(food, stars);
-        ItemSystem.setServings(food, foodType.getServings());
+        ItemSystem.setServings(food, servings, servings);
         ItemSystem.setFoodType(food, foodType);
         ItemSystem.setEffects(food, customEffects);
         ItemSystem.updateLoreWithEffects(food, true);
-        addServingsToLore(food, foodType);
+        addServingsToLore(food, servings);
         food.setData(MAX_STACK_SIZE, 1);
         food.setData(FOOD, foodProperties);
     }
 
-    private static void addServingsToLore(ItemStack itemStack, FoodType foodType) {
+    private static void addServingsToLore(ItemStack itemStack, int servings) {
         ItemMeta meta = itemStack.getItemMeta();
         ArrayList<String> lore = new ArrayList<>(meta.getLore());
         String starString = lore.getLast();
-        String servingsString = "§e§oServings: " + foodType.getServings() + "/" + foodType.getServings();
+        String servingsString = "§e§oServings: " + servings + "/" + servings;
 
         lore.removeLast();
         lore.addAll(List.of(servingsString, "", starString));

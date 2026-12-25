@@ -19,12 +19,6 @@ public enum FoodType {
         };
     }
 
-    public int getServings() {
-        return switch (this) {
-            case RHUBARB_PIE, JADE_FLOWER_TEA -> 3;
-        };
-    }
-
     public boolean isDrink() {
         return this == JADE_FLOWER_TEA;
     }

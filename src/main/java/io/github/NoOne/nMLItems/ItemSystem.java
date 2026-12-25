@@ -36,6 +36,7 @@ public class ItemSystem {
     private static NamespacedKey ingredientKey = new NamespacedKey(nmlItems, "ingredient");
     private static NamespacedKey filledWithKey = new NamespacedKey(nmlItems, "filled_with");
     private static NamespacedKey servingsKey = new NamespacedKey(nmlItems, "servings");
+    private static NamespacedKey maxServingsKey = new NamespacedKey(nmlItems, "max_servings");
     private static NamespacedKey foodTypeKey = new NamespacedKey(nmlItems, "food_type");
     private static NamespacedKey effectsKey = new NamespacedKey(nmlItems, "effects"); // effects stored as (stat):##-(seconds)/...
 
@@ -194,11 +195,12 @@ public class ItemSystem {
         itemStack.setItemMeta(meta);
     }
 
-    public static void setServings(ItemStack itemStack, int servings) {
+    public static void setServings(ItemStack itemStack, int servings, int maxServings) {
         ItemMeta meta = itemStack.getItemMeta();
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
 
         pdc.set(servingsKey, PersistentDataType.INTEGER, servings);
+        pdc.set(maxServingsKey, PersistentDataType.INTEGER, maxServings);
         itemStack.setItemMeta(meta);
     }
 
@@ -417,6 +419,18 @@ public class ItemSystem {
 
             if (pdc.has(servingsKey)) {
                 return pdc.get(servingsKey, PersistentDataType.INTEGER);
+            }
+        }
+
+        return 0;
+    }
+
+    public static int getMaxServings(ItemStack itemStack) {
+        if (itemStack != null && itemStack.hasItemMeta()) {
+            PersistentDataContainer pdc = itemStack.getItemMeta().getPersistentDataContainer();
+
+            if (pdc.has(maxServingsKey)) {
+                return pdc.get(maxServingsKey, PersistentDataType.INTEGER);
             }
         }
 
