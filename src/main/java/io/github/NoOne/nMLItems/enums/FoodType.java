@@ -1,5 +1,8 @@
 package io.github.NoOne.nMLItems.enums;
 
+import io.papermc.paper.datacomponent.item.PotionContents;
+import org.bukkit.potion.PotionType;
+
 public enum FoodType {
     RHUBARB_PIE,
     JADE_FLOWER_TEA;
@@ -27,6 +30,14 @@ public enum FoodType {
         return switch (foodType.toLowerCase().replace(" ", "_")) { // have to do this for its generate command
             case "rhubarb_pie" -> RHUBARB_PIE;
             case "jade_flower_tea" -> JADE_FLOWER_TEA;
+            default -> null;
+        };
+    }
+
+    // this gives potions their color
+    public PotionContents getPotionContents() {
+        return switch (this) {
+            case JADE_FLOWER_TEA -> PotionContents.potionContents().potion(PotionType.LUCK).build();
             default -> null;
         };
     }

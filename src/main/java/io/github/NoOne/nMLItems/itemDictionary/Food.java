@@ -7,14 +7,12 @@ import io.github.NoOne.nMLItems.enums.FoodType;
 import io.github.NoOne.nMLItems.enums.ItemType;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.FoodProperties;
-import io.papermc.paper.datacomponent.item.PotionContents;
 import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import net.matrixcreations.libraries.MatrixColorAPI;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.potion.PotionType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -79,7 +77,7 @@ public class Food {
         }});
 
         setFoodStuff(jadeFlowerTea, JADE_FLOWER_TEA, level, stars, 3, customEffects);
-        jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, PotionContents.potionContents().potion(PotionType.LUCK));
+        jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, JADE_FLOWER_TEA.getPotionContents());
         jadeFlowerTea.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(DataComponentTypes.POTION_CONTENTS));
         return jadeFlowerTea;
     }
