@@ -48,7 +48,7 @@ public class LoreFormatter {
             }
         }
 
-        return breaks;
+        return breaks; // pluh
     }
 
     public static ArrayList<String> linebreakLore(List<String> lore, int length) {
