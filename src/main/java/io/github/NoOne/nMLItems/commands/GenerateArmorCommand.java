@@ -27,7 +27,6 @@ public class GenerateArmorCommand implements CommandExecutor, TabCompleter, Comp
             String piece = args[3];
             ItemStack armor = Armor.generateArmor(player, ItemRarity.fromString(rarity), ItemType.fromString(type), ItemType.fromString(piece), level);
 
-
             player.getInventory().addItem(armor);
         }
         return true;

@@ -64,7 +64,7 @@ public class Food {
                 amount,
                 foodType.toItemName(),
                 List.of(
-                        dishLine(level),
+                        drinkLine(level),
                         "",
                         "§7§o(Description tbd)",
                         "",
@@ -81,20 +81,6 @@ public class Food {
         jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, foodType.getPotionContents());
         jadeFlowerTea.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(DataComponentTypes.POTION_CONTENTS));
         return jadeFlowerTea;
-    }
-
-    public static String formatTime(int totalSeconds) {
-        int hours = totalSeconds / 3600;
-        int minutes = (totalSeconds % 3600) / 60;
-        int seconds = totalSeconds % 60;
-
-        if (totalSeconds == 0) {
-            return "";
-        } else if (hours > 0) {
-            return String.format("%02d:%02d:%02d", hours, minutes, seconds);
-        } else {
-            return String.format("%02d:%02d", minutes, seconds);
-        }
     }
 
     private static void setFoodStuff(ItemStack food, FoodType foodType, int level, double stars, List<CustomEffect> customEffects) {
@@ -126,5 +112,9 @@ public class Food {
 
     private static String dishLine(int level) {
         return "§8Lv. " + level + " Dish";
+    }
+
+    private static String drinkLine(int level) {
+        return "§8Lv. " + level + " Drink";
     }
 }

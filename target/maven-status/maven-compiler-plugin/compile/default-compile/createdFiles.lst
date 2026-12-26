@@ -19,6 +19,8 @@ io\github\NoOne\nMLItems\ItemSystem$2.class
 io\github\NoOne\nMLItems\commands\GenerateCropCommand$1.class
 io\github\NoOne\nMLItems\commands\GenerateFoodCommand$1.class
 io\github\NoOne\nMLItems\itemDictionary\NameGenerator.class
+io\github\NoOne\nMLItems\LoreFormatter.class
+io\github\NoOne\nMLItems\LoreFormatter$1.class
 io\github\NoOne\nMLItems\itemDictionary\Armor.class
 io\github\NoOne\nMLItems\enums\ItemRarity.class
 io\github\NoOne\nMLItems\itemDictionary\Hoes$3.class
@@ -37,6 +39,7 @@ io\github\NoOne\nMLItems\itemDictionary\Weapons$2.class
 io\github\NoOne\nMLItems\itemDictionary\Quivers.class
 io\github\NoOne\nMLItems\enums\ItemStat.class
 io\github\NoOne\nMLItems\itemDictionary\NameGenerator$4.class
+io\github\NoOne\nMLItems\LoreFormatter$2.class
 io\github\NoOne\nMLItems\itemDictionary\Hoes$1.class
 io\github\NoOne\nMLItems\itemDictionary\Weapons$1.class
 io\github\NoOne\nMLItems\itemDictionary\Armor$1.class
