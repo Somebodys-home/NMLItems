@@ -7,7 +7,6 @@ import io.github.NoOne.nMLItems.enums.CropType;
 import io.github.NoOne.nMLItems.enums.IngredientType;
 import io.github.NoOne.nMLItems.enums.SeedType;
 import io.github.NoOne.nMLPlayerStats.statSystem.PlayerStat;
-import net.matrixcreations.libraries.MatrixColorAPI;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
@@ -19,32 +18,34 @@ import static io.papermc.paper.datacomponent.DataComponentTypes.ITEM_MODEL;
 
 public class Crops {
     public static ItemStack wheatBundle(int level, double stars, int amount) {
+        CropType cropType = CropType.WHEAT_BUNDLE;
         ItemStack wheatBundle = ItemCreator.createItem(
                 Material.WHEAT,
                 amount,
-                makeName(CropType.WHEAT_BUNDLE),
+                cropType.toItemName(),
                 makeDefaultLore(level, stars)
         );
         List<CustomEffect> customEffects = List.of(
                 new CustomEffect(PlayerStat.HEALTH, ItemSystem.roundNumber(Math.max(level / 2.0, 1)), 0)
         );
 
-        setCropStuff(wheatBundle, CropType.WHEAT_BUNDLE, level, stars, customEffects);
+        setCropStuff(wheatBundle, cropType, level, stars, customEffects);
         return wheatBundle;
     }
 
     public static ItemStack sugarCane(int level, double stars, int amount, boolean displayItem) {
+        CropType cropType = CropType.SUGAR_CANE;
         ItemStack sugarCane = ItemCreator.createItem(
                 Material.SUGAR_CANE,
                 amount,
-                makeName(CropType.SUGAR_CANE),
+                cropType.toItemName(),
                 makeDefaultLore(level, stars)
         );
         List<CustomEffect> customEffects = List.of(
                 new CustomEffect(PlayerStat.SPEED, ItemSystem.roundNumber(Math.max(level / 3.0, 1)), 150)
         );
 
-        setCropAndSeedStuff(sugarCane, CropType.SUGAR_CANE, SeedType.SUGAR_CANE, level, stars, customEffects);
+        setCropAndSeedStuff(sugarCane, cropType, SeedType.SUGAR_CANE, level, stars, customEffects);
 
         if (displayItem) {
             ItemSystem.turnIntoDisplayItem(sugarCane);
@@ -54,11 +55,12 @@ public class Crops {
     }
 
     public static ItemStack jadeFlower(int level, double stars, int amount) {
+        CropType cropType = CropType.JADE_FLOWER;
         double maxEnergyChange = ItemSystem.roundNumber(10 + (20 * (level - 1)) / 99.0); // energy 10-30
         ItemStack jadeFlower = ItemCreator.createItem(
                 Material.AZURE_BLUET,
                 amount,
-                makeName(CropType.JADE_FLOWER),
+                cropType.toItemName(),
                 List.of(
                         "§8Lv. " + level + " Crop, Ingredient",
                         "",
@@ -71,16 +73,16 @@ public class Crops {
                 new CustomEffect(PlayerStat.CRIT_DAMAGE, -5, 180)
         );
 
-        setCropStuff(jadeFlower, CropType.JADE_FLOWER, level, stars, customEffects);
-        setIngredientKeys(jadeFlower, IngredientType.JADE_FLOWER);
+        setCropAndIngredientStuff(jadeFlower, cropType, IngredientType.JADE_FLOWER, level, stars, customEffects);
         return jadeFlower;
     }
 
     public static ItemStack rhubarb(int level, double stars, int amount, boolean displayItem) {
+        CropType cropType = CropType.RHUBARB;
         ItemStack rhubarb = ItemCreator.createItem(
                 Material.MANGROVE_PROPAGULE,
                 amount,
-                MatrixColorAPI.process("<SOLID:#FC035A>Rhubarb"),
+                cropType.toItemName(),
                 List.of(
                         "§8Lv. " + level + " Crop, Ingredient",
                         "",
@@ -93,8 +95,7 @@ public class Crops {
                new CustomEffect(PlayerStat.PHYSICAL_DAMAGE, ItemSystem.roundNumber((int) Math.round(level * 1.25)), 300)
         );
 
-        setCropStuff(rhubarb, CropType.RHUBARB, level, stars, customEffects);
-        setIngredientKeys(rhubarb, IngredientType.RHUBARB);
+        setCropAndIngredientStuff(rhubarb, CropType.RHUBARB, IngredientType.RHUBARB, level, stars, customEffects);
         rhubarb.setData(ITEM_MODEL, new NamespacedKey("nml", "rhubarb"));
 
         if (displayItem) {
@@ -119,13 +120,11 @@ public class Crops {
         ItemSystem.setSeedType(itemStack, seedType);
     }
 
-    private static void setIngredientKeys(ItemStack itemStack, IngredientType ingredientType) {
+    private static void setCropAndIngredientStuff(ItemStack itemStack, CropType cropType, IngredientType ingredientType,
+                                                  int level, double stars, List<CustomEffect> customEffects) {
+        setCropStuff(itemStack, cropType, level, stars, customEffects);
         ItemSystem.setItemType(itemStack, INGREDIENT);
         ItemSystem.setIngredientType(itemStack, ingredientType);
-    }
-
-    public static String makeName(CropType cropType) {
-        return MatrixColorAPI.process(cropType.toColor() + cropType);
     }
 
     public static List<String> makeDefaultLore(int level, double stars) {

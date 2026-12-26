@@ -1,5 +1,7 @@
 package io.github.NoOne.nMLItems.enums;
 
+import net.matrixcreations.libraries.MatrixColorAPI;
+
 public enum CropType {
     WHEAT_BUNDLE,
     SUGAR_CANE,
@@ -33,6 +35,11 @@ public enum CropType {
             case RHUBARB -> "<SOLID:#FC035A>";
         };
     }
+
+    public String toItemName() {
+        return MatrixColorAPI.process(toColor() + this);
+    }
+
 
     public static CropType fromString(String cropType) {
         return switch (cropType.toLowerCase().replace(" ", "_")) { // have to do this for its generate command

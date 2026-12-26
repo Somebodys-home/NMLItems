@@ -19,8 +19,8 @@ public enum IngredientType {
             case FILLED_PIE_CRUST -> "Filled Pie Crust";
             case WATER -> "Water";
             case SUGAR -> "Sugar";
-            case RHUBARB -> "Rhubarb";
-            case JADE_FLOWER -> "Jade Flower";
+            case RHUBARB -> CropType.RHUBARB.toString();
+            case JADE_FLOWER -> CropType.JADE_FLOWER.toString();
         };
     }
 
@@ -30,7 +30,7 @@ public enum IngredientType {
             case BAKED_PIE_CRUST, FILLED_PIE_CRUST -> "<SOLID:#DB9015>";
             case WATER -> "§b";
             case SUGAR -> "<SOLID:#e6faf7>";
-            case RHUBARB -> "<SOLID:#FC035A>";
+            case RHUBARB -> CropType.RHUBARB.toColor();
             case JADE_FLOWER -> CropType.JADE_FLOWER.toColor();
         };
     }

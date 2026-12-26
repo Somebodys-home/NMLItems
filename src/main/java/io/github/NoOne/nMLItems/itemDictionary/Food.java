@@ -8,7 +8,6 @@ import io.github.NoOne.nMLItems.enums.ItemType;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.FoodProperties;
 import io.papermc.paper.datacomponent.item.TooltipDisplay;
-import net.matrixcreations.libraries.MatrixColorAPI;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
@@ -26,6 +25,7 @@ public class Food {
     private static FoodProperties foodProperties = FoodProperties.food().canAlwaysEat(true).nutrition(0).saturation(0).build();
 
     public static ItemStack rhubarbPie(ItemStack filledPieCrust, int amount) {
+        FoodType foodType = RHUBARB_PIE;
         List<ItemStack> filledItems = List.of(Ingredients.getAllItemsInPieCrust(filledPieCrust));
         ArrayList<CustomEffect> customEffects = ItemSystem.averageEffects(new ArrayList<>(){{
             for (ItemStack itemStack : filledItems) {
@@ -39,7 +39,7 @@ public class Food {
         ItemStack rhubarbPie = ItemCreator.createItem(
                 Material.APPLE,
                 amount,
-                MatrixColorAPI.process(RHUBARB_PIE.toColor() + "Rhubarb Pie"),
+                foodType.toItemName(),
                 List.of(
                         dishLine(level),
                         "",
@@ -50,18 +50,19 @@ public class Food {
                 )
         );
 
-        setFoodStuff(rhubarbPie, RHUBARB_PIE, level, stars, 5, customEffects);
+        setFoodStuff(rhubarbPie, foodType, level, stars, customEffects);
         rhubarbPie.setData(ITEM_MODEL, new NamespacedKey("nml", "rhubarb_pie"));
         return rhubarbPie;
     }
 
     public static ItemStack jadeFlowerTea(List<ItemStack> ingredients, int amount) {
+        FoodType foodType = JADE_FLOWER_TEA;
         int level = ItemSystem.getAverageLevel(ingredients);
         double stars = ItemSystem.getAverageStars(ingredients);
         ItemStack jadeFlowerTea = ItemCreator.createItem(
                 Material.POTION,
                 amount,
-                MatrixColorAPI.process(JADE_FLOWER_TEA.toColor() + "Jade Flower Tea"),
+                foodType.toItemName(),
                 List.of(
                         dishLine(level),
                         "",
@@ -76,8 +77,8 @@ public class Food {
             }
         }});
 
-        setFoodStuff(jadeFlowerTea, JADE_FLOWER_TEA, level, stars, 3, customEffects);
-        jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, JADE_FLOWER_TEA.getPotionContents());
+        setFoodStuff(jadeFlowerTea, foodType, level, stars, customEffects);
+        jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, foodType.getPotionContents());
         jadeFlowerTea.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(DataComponentTypes.POTION_CONTENTS));
         return jadeFlowerTea;
     }
@@ -96,7 +97,9 @@ public class Food {
         }
     }
 
-    private static void setFoodStuff(ItemStack food, FoodType foodType, int level, double stars, int servings, List<CustomEffect> customEffects) {
+    private static void setFoodStuff(ItemStack food, FoodType foodType, int level, double stars, List<CustomEffect> customEffects) {
+        int servings = foodType.getDefaultServings();
+
         ItemSystem.setItemType(food, ItemType.FOOD);
         ItemSystem.setLevel(food, level);
         ItemSystem.setStars(food, stars);
