@@ -5,8 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>io.github.NoOne</groupId>
-    <artifactId>NMLItems</artifactId>
-    <version>1.0</version>
+    <artifactId>nmlitems</artifactId>
+    <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>NMLItems</name>
@@ -14,16 +14,18 @@
     <properties>
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jar.outputDir>${project.build.directory}</jar.outputDir>
         <shade.prefix>io.github.NoOne.shaded</shade.prefix>
     </properties>
 
     <build>
         <defaultGoal>clean package</defaultGoal>
+        <finalName>NMLItems</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.15.0</version>
+                <version>3.16.0</version>
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
@@ -32,15 +34,15 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>3.3.0</version>
+                <version>3.5.1</version>
                 <configuration>
-                    <outputDirectory>C:\No Man's Land\plugins</outputDirectory>
+                    <outputDirectory>${jar.outputDir}</outputDirectory>
                 </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.6.0</version>
+                <version>3.6.2</version>
                 <configuration>
                     <createDependencyReducedPom>false</createDependencyReducedPom>
                 </configuration>
@@ -53,6 +55,20 @@
             </resource>
         </resources>
     </build>
+
+    <profiles>
+        <profile>
+            <id>local-server</id>
+            <activation>
+                <file>
+                    <exists>C:\No Man's Land\plugins</exists>
+                </file>
+            </activation>
+            <properties>
+                <jar.outputDir>C:\No Man's Land\plugins</jar.outputDir>
+            </properties>
+        </profile>
+    </profiles>
 
     <repositories>
         <repository>
@@ -69,7 +85,7 @@
         <repository>
             <id>github</id>
             <name>GitHub Packages</name>
-            <url>https://maven.pkg.github.com/Somebodys-home/NMLItems</url>
+            <url>https://maven.pkg.github.com/somebodys-home/NMLItems</url>
         </repository>
     </distributionManagement>
 
