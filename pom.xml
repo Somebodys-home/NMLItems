@@ -69,7 +69,7 @@
         <repository>
             <id>github</id>
             <name>GitHub Packages</name>
-            <url>https://maven.pkg.github.com/NoOne/NMLItems</url>
+            <url>https://maven.pkg.github.com/Somebodys-home/NMLItems</url>
         </repository>
     </distributionManagement>
 
