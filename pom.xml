@@ -59,11 +59,15 @@
             <id>papermc-repo</id>
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
-        <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </repository>
     </repositories>
+
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/NoOne/NMLItems</url>
+        </repository>
+    </distributionManagement>
 
     <dependencies>
         <dependency>
@@ -77,11 +81,6 @@
             <artifactId>annotations</artifactId>
             <version>24.1.0</version>
             <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.github.MatrixCreations</groupId>
-            <artifactId>MatrixColorAPI</artifactId>
-            <version>v1.0.7</version>
         </dependency>
         <dependency>
             <groupId>com.github.Somebodys-home</groupId>
