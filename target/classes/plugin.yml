@@ -1,5 +1,5 @@
 name: NMLItems
-version: '1.0'
+version: '1.0-SNAPSHOT'
 
 main: io.github.NoOne.nMLItems.NMLItems
 api-version: '26.3'
