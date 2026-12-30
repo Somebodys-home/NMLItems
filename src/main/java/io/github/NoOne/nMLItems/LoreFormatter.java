@@ -33,11 +33,10 @@ public class LoreFormatter {
                 while (chunk.contains("&k")) {
                     int censorIndex = chunk.indexOf("&k");
                     String tempChunk = chunk.substring(censorIndex);
-                    String censorWord = tempChunk.substring(0, tempChunk.indexOf(" ")); // the idea is the censored word would be "&kblah ", for example
-                    String censoredWord = censorWord.replace("&", "§") + "§r§7";
                     int spaceIndex = tempChunk.indexOf(' ');
+                    String censorWord = spaceIndex == -1 ? tempChunk : tempChunk.substring(0, spaceIndex); // the idea is the censored word would be "&kblah ", for example
+                    String censoredWord = censorWord.replace("&", "§") + "§r§7";
 
-                    censorWord = spaceIndex == -1 ? tempChunk : tempChunk.substring(0, spaceIndex);
                     chunk = chunk.replace(censorWord, censoredWord);
                 }
 
