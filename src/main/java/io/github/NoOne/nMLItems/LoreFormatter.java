@@ -35,7 +35,9 @@ public class LoreFormatter {
                     String tempChunk = chunk.substring(censorIndex);
                     String censorWord = tempChunk.substring(0, tempChunk.indexOf(" ")); // the idea is the censored word would be "&kblah ", for example
                     String censoredWord = censorWord.replace("&", "§") + "§r§7";
+                    int spaceIndex = tempChunk.indexOf(' ');
 
+                    censorWord = spaceIndex == -1 ? tempChunk : tempChunk.substring(0, spaceIndex);
                     chunk = chunk.replace(censorWord, censoredWord);
                 }
 
@@ -48,12 +50,12 @@ public class LoreFormatter {
             }
         }
 
-        return breaks; // pluh
+        return breaks;
     }
 
     public static ArrayList<String> linebreakLore(List<String> lore, int length) {
         return new ArrayList<>(){{
-            for(String string2 : lore) {
+            for (String string2 : lore) {
                 addAll(linebreak(string2, length));
             }
         }};
