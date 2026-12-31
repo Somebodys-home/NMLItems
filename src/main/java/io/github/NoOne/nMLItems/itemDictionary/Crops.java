@@ -105,6 +105,15 @@ public class Crops {
         return rhubarb;
     }
 
+    public static ItemStack makeDefaultItem(CropType cropType) {
+        return switch (cropType) {
+            case WHEAT_BUNDLE -> wheatBundle(1, 1, 1);
+            case SUGAR_CANE -> sugarCane(1, 1, 1, false);
+            case JADE_FLOWER -> jadeFlower(1, 1, 1);
+            case RHUBARB -> rhubarb(1, 1, 1, false);
+        };
+    }
+
     private static void setCropStuff(ItemStack itemStack, CropType cropType, int level, double stars, List<CustomEffect> customEffects) {
         ItemSystem.setItemType(itemStack, CROP);
         ItemSystem.setCropType(itemStack, cropType);

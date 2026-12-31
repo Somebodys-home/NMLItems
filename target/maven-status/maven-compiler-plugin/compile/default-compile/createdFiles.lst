@@ -1,4 +1,5 @@
 io\github\NoOne\nMLItems\ItemCreator.class
+io\github\NoOne\nMLItems\itemDictionary\Crops$1.class
 io\github\NoOne\nMLItems\itemDictionary\Shields.class
 io\github\NoOne\nMLItems\itemDictionary\Quivers$2.class
 io\github\NoOne\nMLItems\ItemSystem$1.class
@@ -50,10 +51,12 @@ io\github\NoOne\nMLItems\itemDictionary\Quivers$1.class
 io\github\NoOne\nMLItems\commands\GenerateHoeCommand$1.class
 io\github\NoOne\nMLItems\itemDictionary\Shields$2.class
 io\github\NoOne\nMLItems\itemDictionary\NameGenerator$5.class
+io\github\NoOne\nMLItems\itemDictionary\Ingredients$2.class
 io\github\NoOne\nMLItems\commands\GenerateCropCommand.class
 io\github\NoOne\nMLItems\ItemSystem$3.class
 io\github\NoOne\nMLItems\commands\GenerateOffhandCommand.class
 io\github\NoOne\nMLItems\NMLItems.class
+io\github\NoOne\nMLItems\itemDictionary\Food$3.class
 io\github\NoOne\nMLItems\itemDictionary\NameGenerator$3.class
 io\github\NoOne\nMLItems\commands\GenerateArmorCommand$1.class
 io\github\NoOne\nMLItems\itemDictionary\Crops.class

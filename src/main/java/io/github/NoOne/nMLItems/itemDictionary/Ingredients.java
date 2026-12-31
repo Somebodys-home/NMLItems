@@ -151,6 +151,21 @@ public class Ingredients {
         return sugar;
     }
 
+    public static ItemStack makeDefaultItem(IngredientType ingredientType) {
+        ItemStack pieCrust = Ingredients.pieCrust(List.of(Ingredients.bottleOfWater(1, 1, 1)), 1);
+
+        return switch (ingredientType) {
+            case JADE_FLOWER -> Crops.jadeFlower(1, 1, 1);
+            case RHUBARB -> Crops.rhubarb(1, 1, 1, true);
+            case WATER -> Ingredients.bottleOfWater(1, 1, 1);
+            case SUGAR -> Ingredients.sugar(Crops.sugarCane(1, 1, 1, false), 1);
+            case FLOUR -> Ingredients.flour(Crops.wheatBundle(1, 1, 1), 1);
+            case PIE_CRUST -> pieCrust;
+            case BAKED_PIE_CRUST -> Ingredients.bakedPieCrust(pieCrust);
+            case FILLED_PIE_CRUST -> Ingredients.filledPieCrust(List.of(Ingredients.bottleOfWater(1, 1, 1)), Ingredients.bakedPieCrust(pieCrust));
+        };
+    }
+
     public static ItemStack[] getAllItemsInPieCrust(ItemStack pie) {
         if (ItemSystem.getIngredientType(pie) == IngredientType.FILLED_PIE_CRUST) {
             byte[] decodedItemsBytes = Base64.getDecoder().decode(pie.getItemMeta().getPersistentDataContainer().get(ItemSystem.getFilledWithKey(), PersistentDataType.STRING));

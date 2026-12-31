@@ -27,13 +27,6 @@ public class Food {
     public static ItemStack rhubarbPie(ItemStack filledPieCrust, int amount) {
         FoodType foodType = RHUBARB_PIE;
         List<ItemStack> filledItems = List.of(Ingredients.getAllItemsInPieCrust(filledPieCrust));
-        ArrayList<CustomEffect> customEffects = ItemSystem.averageEffects(new ArrayList<>(){{
-            for (ItemStack itemStack : filledItems) {
-                addAll(ItemSystem.getAllEffects(itemStack));
-            }
-
-            addAll(ItemSystem.getAllEffects(filledPieCrust));
-        }});
         int level = ItemSystem.getAverageLevel(filledItems);
         double stars = ItemSystem.getAverageStars(filledItems);
         ItemStack rhubarbPie = ItemCreator.createItem(
@@ -49,6 +42,13 @@ public class Food {
                         ItemSystem.makeStarLine(stars)
                 )
         );
+        ArrayList<CustomEffect> customEffects = ItemSystem.averageEffects(new ArrayList<>(){{
+            for (ItemStack itemStack : filledItems) {
+                addAll(ItemSystem.getAllEffects(itemStack));
+            }
+
+            addAll(ItemSystem.getAllEffects(filledPieCrust));
+        }});
 
         setFoodStuff(rhubarbPie, foodType, level, stars, customEffects);
         rhubarbPie.setData(ITEM_MODEL, new NamespacedKey("nml", "rhubarb_pie"));
@@ -81,6 +81,25 @@ public class Food {
         jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, foodType.getPotionContents());
         jadeFlowerTea.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(DataComponentTypes.POTION_CONTENTS));
         return jadeFlowerTea;
+    }
+
+    public static ItemStack makeDefaultItem(FoodType foodType) {
+        ItemStack pieCrust = Ingredients.pieCrust(List.of(Ingredients.bottleOfWater(1, 1, 1)), 1);
+
+        return switch (foodType) {
+            case RHUBARB_PIE -> Food.rhubarbPie(
+                    Ingredients.filledPieCrust(List.of(
+                            Crops.rhubarb(1, 1, 1, false),
+                            Crops.rhubarb(1, 1, 1, false),
+                            Ingredients.sugar(Crops.sugarCane(1, 1, 1, false), 1)
+                    ), Ingredients.bakedPieCrust(pieCrust)), 1);
+            case JADE_FLOWER_TEA -> Food.jadeFlowerTea(List.of(
+                    Crops.jadeFlower(1, 1, 1),
+                    Crops.jadeFlower(1, 1, 1),
+                    Crops.jadeFlower(1, 1, 1),
+                    Ingredients.bottleOfWater(1, 1, 1)
+            ), 1);
+        };
     }
 
     private static void setFoodStuff(ItemStack food, FoodType foodType, int level, double stars, List<CustomEffect> customEffects) {
