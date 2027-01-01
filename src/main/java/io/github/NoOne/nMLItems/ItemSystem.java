@@ -37,6 +37,7 @@ public class ItemSystem {
     private static NamespacedKey maxServingsKey = new NamespacedKey(nmlItems, "max_servings");
     private static NamespacedKey foodTypeKey = new NamespacedKey(nmlItems, "food_type");
     private static NamespacedKey effectsKey = new NamespacedKey(nmlItems, "effects"); // effects stored as (stat):##-(seconds)/...
+    private static NamespacedKey sweetenedKey = new NamespacedKey(nmlItems, "sweetened");
 
     public static void setStat(ItemStack itemStack, ItemStat itemStat, double amount) {
         if (!hasStat(itemStack, itemStat)) {
@@ -207,6 +208,14 @@ public class ItemSystem {
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
 
         pdc.set(foodTypeKey, PersistentDataType.STRING, foodType.toString());
+        itemStack.setItemMeta(meta);
+    }
+
+    public static void setSweetened(ItemStack itemStack) {
+        ItemMeta meta = itemStack.getItemMeta();
+        PersistentDataContainer pdc = meta.getPersistentDataContainer();
+
+        pdc.set(sweetenedKey, PersistentDataType.BOOLEAN, true);
         itemStack.setItemMeta(meta);
     }
 
@@ -610,6 +619,12 @@ public class ItemSystem {
         return itemStack.getItemMeta().getPersistentDataContainer().has(filledWithKey);
     }
 
+    public static boolean isSweetened(ItemStack itemStack) {
+        if (itemStack == null || !itemStack.hasItemMeta()) return false;
+
+        return itemStack.getItemMeta().getPersistentDataContainer().has(sweetenedKey);
+    }
+
     public static ArrayList<CustomEffect> getAllEffects(ItemStack itemStack) {
         ArrayList<CustomEffect> effects = new ArrayList<>();
 
@@ -698,8 +713,15 @@ public class ItemSystem {
             averagedEffects.add(new CustomEffect(playerStat, statTotal, time));
         }
 
-        averagedEffects.sort(Comparator.comparingDouble(CustomEffect::getChange).reversed()); // sort the effects by value, highest first
+        averagedEffects = new ArrayList<>(sortEffects(averagedEffects));
         return averagedEffects;
+    }
+
+    // sort the effects by value, highest first
+    public static List<CustomEffect> sortEffects(List<CustomEffect> customEffects) {
+        customEffects.sort(Comparator.comparingDouble(CustomEffect::getChange).reversed());
+
+        return customEffects;
     }
 
     public static HashMap<ItemStat, Double> getAllStats(ItemStack itemStack) {

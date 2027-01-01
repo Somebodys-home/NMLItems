@@ -84,7 +84,7 @@ public class Food {
         return jadeFlowerTea;
     }
 
-    public static ItemStack jadeFlowerTea(List<CustomEffect> customEffects, int level, double stars, int amount) {
+    public static ItemStack sweetJadeFlowerTea(List<CustomEffect> customEffects, int level, double stars, int amount) {
         FoodType foodType = JADE_FLOWER_TEA;
         ItemStack jadeFlowerTea = ItemCreator.createItem(
                 Material.POTION,
@@ -101,6 +101,7 @@ public class Food {
         );
 
         setFoodStuff(jadeFlowerTea, foodType, level, stars, customEffects);
+        ItemSystem.setSweetened(jadeFlowerTea);
         jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, foodType.getPotionContents());
         jadeFlowerTea.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(DataComponentTypes.POTION_CONTENTS));
         return jadeFlowerTea;
@@ -133,7 +134,7 @@ public class Food {
         ItemSystem.setStars(food, stars);
         ItemSystem.setServings(food, servings, servings);
         ItemSystem.setFoodType(food, foodType);
-        ItemSystem.setEffects(food, customEffects);
+        ItemSystem.setEffects(food, ItemSystem.sortEffects(customEffects));
         ItemSystem.updateLoreWithEffects(food, true);
         addServingsToLore(food, servings);
         food.setData(MAX_STACK_SIZE, 1);
