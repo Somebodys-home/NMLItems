@@ -49,12 +49,9 @@ classpath:C:\Users\hypix\.m2\repository\commons-codec\commons-codec\1.16.0\commo
 classpath:C:\Users\hypix\.m2\repository\org\slf4j\jcl-over-slf4j\1.7.36\jcl-over-slf4j-1.7.36.jar	16555:1716325230330
 classpath:C:\Users\hypix\.m2\repository\org\jetbrains\annotations\24.1.0\annotations-24.1.0.jar	30570:1725368470066
 classpath:C:\Users\hypix\.m2\repository\com\github\MatrixCreations\MatrixColorAPI\v1.0.7\MatrixColorAPI-v1.0.7.jar	521587:1766200640997
-classpath:C:\Users\hypix\.m2\repository\com\github\Somebodys-home\NMLCommands\74bba7815b\NMLCommands-74bba7815b.jar	4281:1795579079886
-classpath:C:\Users\hypix\.m2\repository\com\github\Somebodys-home\NMLPlayerStats\11045313bf\NMLPlayerStats-11045313bf.jar	85115:1797987083993
-classpath:C:\Users\hypix\.m2\repository\com\github\Somebodys-home\MenuSystem\2874d1bb00\MenuSystem-2874d1bb00.jar	38309:1786242333076
-classpath:C:\Users\hypix\.m2\repository\com\github\Somebodys-home\NMLConfig\eec34b3a04\NMLConfig-eec34b3a04.jar	5118:1795826892404
-classpath:C:\Users\hypix\.m2\repository\com\github\Somebodys-home\NMLSkills\a7a981fc11\NMLSkills-a7a981fc11.jar	84613:1795230868793
-classpath:C:\Users\hypix\.m2\repository\com\github\Somebodys-home\NMLDamages\36032b87c7\NMLDamages-36032b87c7.jar	18226:1795245911136
-classpath:C:\Users\hypix\.m2\repository\io\github\NoOne\nmleffects\1.0-SNAPSHOT\nmleffects-1.0-SNAPSHOT.jar	23785:1798565636031
 classpath:C:\Users\hypix\.m2\repository\io\github\NoOne\nmlcommands\1.0-SNAPSHOT\nmlcommands-1.0-SNAPSHOT.jar	4215:1798552048840
+classpath:C:\Users\hypix\.m2\repository\io\github\NoOne\nmlplayerstats\1.0-SNAPSHOT\nmlplayerstats-1.0-SNAPSHOT.jar	39376:1798564330516
 classpath:C:\Users\hypix\.m2\repository\io\github\NoOne\nmlconfig\1.0-SNAPSHOT\nmlconfig-1.0-SNAPSHOT.jar	5096:1798540348817
+classpath:C:\Users\hypix\.m2\repository\io\github\NoOne\nmlskills\1.0-SNAPSHOT\nmlskills-1.0-SNAPSHOT.jar	43202:1798544954105
+classpath:C:\Users\hypix\.m2\repository\io\github\NoOne\nmldamages\1.0-SNAPSHOT\nmldamages-1.0-SNAPSHOT.jar	28513:1798562404767
+classpath:C:\Users\hypix\.m2\repository\io\github\NoOne\nmleffects\1.0-SNAPSHOT\nmleffects-1.0-SNAPSHOT.jar	23785:1798565636031

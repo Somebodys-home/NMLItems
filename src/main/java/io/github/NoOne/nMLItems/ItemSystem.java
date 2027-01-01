@@ -3,7 +3,6 @@ package io.github.NoOne.nMLItems;
 import io.github.NoOne.nMLEffects.CustomEffect;
 import io.github.NoOne.nMLItems.enums.*;
 import io.github.NoOne.nMLPlayerStats.statSystem.PlayerStat;
-import io.github.NoOne.nMLSkills.SaveSkillsManager;
 import io.github.NoOne.nMLSkills.skillSystem.Skill;
 import org.bukkit.ChatColor;
 import org.bukkit.NamespacedKey;
@@ -22,7 +21,6 @@ import static io.github.NoOne.nMLItems.enums.ItemType.*;
 
 public class ItemSystem {
     private static NMLItems nmlItems = NMLItems.getInstance();
-    private static SaveSkillsManager saveSkillsManager = nmlItems.getSaveSkillsManager();
     private static NamespacedKey itemTypeKey = new NamespacedKey(nmlItems, "item_type"); // item types stored as (type)/(type)/...
     private static NamespacedKey itemStatsKey = new NamespacedKey(nmlItems, "item_stats"); // stats stored as (stat):##/(stat):##/...
     private static NamespacedKey originalNameKey = new NamespacedKey(nmlItems, "original_name");
@@ -533,7 +531,7 @@ public class ItemSystem {
             skill = Skill.FARMING;
         }
 
-        return saveSkillsManager.getSkills(player.getUniqueId()).getSkillLevel(skill) >= itemLevel;
+        return nmlItems.getSaveSkillsManager().getSkills(player.getUniqueId()).getSkillLevel(skill) >= itemLevel;
     }
 
     public static boolean isItemUsable(ItemStack itemStack) {

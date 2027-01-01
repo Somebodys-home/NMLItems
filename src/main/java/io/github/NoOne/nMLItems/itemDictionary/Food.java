@@ -66,7 +66,8 @@ public class Food {
                 List.of(
                         drinkLine(level),
                         "",
-                        "§7§o(Description tbd)",
+                        "§7§o(I still havent come up with a",
+                        "§7§odescription yet LMAOOOOO)",
                         "",
                         ItemSystem.makeStarLine(stars)
                 )

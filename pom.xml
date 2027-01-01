@@ -120,26 +120,26 @@
             <version>v1.0.7</version>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLCommands</artifactId>
-            <version>74bba7815b</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlcommands</artifactId>
+            <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLPlayerStats</artifactId>
-            <version>11045313bf</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlplayerstats</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLSkills</artifactId>
-            <version>a7a981fc11</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlskills</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLDamages</artifactId>
-            <version>36032b87c7</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmldamages</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
