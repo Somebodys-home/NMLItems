@@ -84,6 +84,28 @@ public class Food {
         return jadeFlowerTea;
     }
 
+    public static ItemStack jadeFlowerTea(List<CustomEffect> customEffects, int level, double stars, int amount) {
+        FoodType foodType = JADE_FLOWER_TEA;
+        ItemStack jadeFlowerTea = ItemCreator.createItem(
+                Material.POTION,
+                amount,
+                foodType.toItemName(),
+                List.of(
+                        drinkLine(level),
+                        "",
+                        "§7§o(I still havent come up with a",
+                        "§7§odescription yet LMAOOOOO)",
+                        "",
+                        ItemSystem.makeStarLine(stars)
+                )
+        );
+
+        setFoodStuff(jadeFlowerTea, foodType, level, stars, customEffects);
+        jadeFlowerTea.setData(DataComponentTypes.POTION_CONTENTS, foodType.getPotionContents());
+        jadeFlowerTea.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(DataComponentTypes.POTION_CONTENTS));
+        return jadeFlowerTea;
+    }
+
     public static ItemStack makeDefaultItem(FoodType foodType) {
         ItemStack pieCrust = Ingredients.pieCrust(List.of(Ingredients.bottleOfWater(1, 1, 1)), 1);
 
